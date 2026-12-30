@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>469 · Estúdio Forense v6 — Win98 Calc + Ctrl+C/Ctrl+V (0 Literais)</title>
+<style>
+:root{--bg:#f5f4ef;--sf:#fff;--sf2:#f9f8f4;--ln:#e2e0d8;--ink:#141513;--mut:#6a6d66;--ok:#1b6b42;--okbg:#e8f4ec;--okbd:#c4e2ce;--am:#a85d08;--ambg:#fef3c7;--ambd:#f5d07a;--er:#b43412;--erbg:#feeee8;--erbd:#f4c0af;--bl:#1d4ed8;--blbg:#eff6ff;--blbd:#bfdbfe;--sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;--mono:"SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:is(button,select,input,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row,.bet{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bet{justify-content:space-between}.col{display:flex;flex-direction:column}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.mut{color:var(--mut)}.sm{font-size:12px}.xs{font-size:11px}
+.ey{font:750 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.wrap{max-width:1460px;margin:0 auto;padding:0 clamp(14px,2.6vw,34px) 56px}
+.top{position:sticky;top:0;z-index:30;background:rgba(245,244,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.top-in{max-width:1460px;margin:0 auto;padding:12px clamp(14px,2.6vw,34px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{font:850 28px/1 var(--sans);letter-spacing:-.07em;display:flex;align-items:center}
+.mark i{width:7px;height:7px;border-radius:50%;background:#d94e14;margin-left:3px;transform:translateY(-6px)}
+.nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:3px}
+.nav button{border:0;background:0;border-radius:99px;padding:7px 14px;font:650 12px/1 var(--sans);color:var(--mut);transition:.15s}
+.nav button:hover{color:var(--ink)}.nav button[aria-selected=true]{background:var(--ink);color:#fff}
+.card,.zcard,.box,.srcbox,.fct,.ovi,.btn,.inp,select,.pill,.bdg,.ch,.scr{border:1px solid var(--ln)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font:700 10.5px/1 var(--sans);background:var(--sf);color:var(--mut)}
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font:700 10.5px/1.1 var(--sans);background:var(--sf2);color:var(--mut)}
+.ok{background:var(--okbg);border-color:var(--okbd);color:var(--ok)}.am{background:var(--ambg);border-color:var(--ambd);color:var(--am)}
+.er{background:var(--erbg);border-color:var(--erbd);color:var(--er)}.bl{background:var(--blbg);border-color:var(--blbd);color:var(--bl)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.btn{background:var(--sf);border-radius:9px;padding:7px 12px;font:650 12px/1 var(--sans);display:inline-flex;align-items:center;gap:6px;min-height:34px;transition:.12s}
+.btn:hover:not(:disabled){border-color:var(--ink);background:var(--sf2)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.pri,.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.pri:hover:not(:disabled){background:#2c2f2a}
+.btn.acc{background:#d94e14;color:#fff;border-color:#d94e14}.btn.acc:hover:not(:disabled){background:#b93e0c}
+.btn.sm{min-height:27px;padding:4px 9px;font-size:11px;border-radius:7px}
+.seg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:0;padding:5px 10px;border-radius:7px;font:650 11px/1 var(--sans);color:var(--mut)}
+.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:var(--sf);border-radius:16px;padding:20px;box-shadow:0 8px 28px rgba(20,22,18,.04)}
+.hero{padding:24px 0 18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:1px solid var(--ln);margin-bottom:20px}
+.h1{font:780 clamp(23px,3.1vw,37px)/1.06 var(--sans);letter-spacing:-.045em;margin:6px 0 0}
+.kpis{display:flex;gap:22px;flex-wrap:wrap}.kpi{border-top:2px solid var(--ink);padding-top:7px;min-width:105px}
+.kpi b{display:block;font:750 22px/1.1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpi span{font:700 10px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.bar{height:4px;background:#e7e6df;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .16s linear}
+.inp,select{background:var(--sf);border-radius:8px;padding:6px 10px;font-size:12px}.lnk{border:0;background:0;padding:0;color:var(--ok);font-weight:700;text-decoration:underline}
+.orig-grid{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:18px;align-items:start}
+.calc{background:#232421;color:#f3f2ed;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.18);border:1px solid #353732}
+.calc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.calc-logo{font:800 11px/1 var(--sans);letter-spacing:.16em;color:#a5a89e;text-transform:uppercase}
+.calc-deg{font:700 10px/1 var(--mono);color:#d7e2cb;background:#32352f;padding:3px 7px;border-radius:4px;border:1px solid #44483f}
+.lcd{background:#c8d1be;color:#192217;border-radius:10px;padding:14px;border:2px solid #161814;box-shadow:inset 0 2px 6px rgba(0,0,0,.22);margin-bottom:14px}
+.lcd-op{font:700 10.5px/1 var(--mono);color:#556350;display:flex;justify-content:space-between;margin-bottom:6px}
+.lcd-val{font:700 16px/1.45 var(--mono);word-break:break-all;min-height:46px;letter-spacing:.02em}
+.lcd-val .tail{background:#192217;color:#e7f0dc;padding:0 3px;border-radius:3px}
+.c-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ck{border:0;border-radius:10px;padding:12px 6px;font:750 13px/1 var(--mono);background:#3a3c37;color:#f5f4ef;box-shadow:0 3px 0 #151614;transition:.1s}
+.ck:hover{background:#494c45}.ck:active{transform:translateY(2px);box-shadow:0 1px 0 #151614}
+.ck.numk{background:#52544e}.ck.done{background:#24593d;color:#d6f5e3}
+.ck.next{background:#d94e14;color:#fff;box-shadow:0 3px 0 #7c2907;animation:pulse 1.5s infinite}
+.ck small{display:block;font:600 9px/1 var(--sans);opacity:.72;margin-top:4px;letter-spacing:.04em}
+@keyframes pulse{0%,100%{box-shadow:0 3px 0 #7c2907,0 0 0 0 rgba(217,78,20,.5)}50%{box-shadow:0 3px 0 #7c2907,0 0 0 6px rgba(217,78,20,0)}}
+.scr-list{display:grid;gap:8px;margin-top:12px}.scr{background:var(--sf2);border-radius:11px;padding:10px 12px;cursor:pointer;transition:.12s}
+.scr.act{border-color:var(--ink);background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.scr-d{font:600 12.5px/1.6 var(--mono);word-break:break-all;margin-top:4px}.scr-d .hi{background:var(--ambg);color:var(--am);padding:1px 2px;border-radius:3px;font-weight:750}
+.b6-wrap{display:flex;flex-wrap:wrap;gap:4px;font:650 14px/1.6 var(--mono);margin:10px 0}
+.b6-tok{padding:3px 6px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:.12s}
+.b6-tok:hover,.b6-tok.on{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.12);border-color:var(--ink)}
+.b6-tok small{display:block;font:700 9px/1 var(--sans);opacity:.75;margin-top:2px}
+.wk{display:grid;grid-template-columns:236px minmax(360px,1fr) 316px;gap:14px;align-items:start}
+.side{padding:14px}.blist{height:580px;max-height:calc(100vh - 330px);min-height:340px;overflow:auto;padding-right:3px;gap:2px}
+.brow{border:0;border-radius:9px;background:0;text-align:left;padding:7px 9px;display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;width:100%}
+.brow:hover{background:var(--sf2)}.brow.act{background:var(--okbg);box-shadow:inset 2.5px 0 var(--ok)}.brow b{display:block;font-size:11.5px}.brow small{font-size:10px;color:var(--mut)}
+.st{padding:20px;gap:14px}.bt{font:780 clamp(20px,2.2vw,28px)/1.08 var(--sans);letter-spacing:-.045em;margin-top:4px}
+.box{border-radius:12px;background:var(--sf2);padding:14px;min-height:164px}
+.dig{font:500 clamp(13px,1.25vw,16.5px)/1.95 var(--mono);overflow-wrap:anywhere;word-break:break-all;letter-spacing:.03em}
+.dig [data-i]{cursor:pointer;border-radius:3px;padding:1px 0}.dig [data-i]:hover{background:var(--okbg)}
+.dig .cur,.srcbox .hi{background:var(--ambg);color:#5c3305;border-radius:3px;box-shadow:0 0 0 2px var(--ambg);font-weight:700}
+.dig .litc{background:var(--erbg);color:var(--er);text-decoration:underline dotted}.rem,.emp{color:#c0c2b9}
+.strip{display:flex;flex-wrap:wrap;gap:4px}.ch{background:var(--sf);padding:5px 7px;border-radius:7px;font:700 10px/1 var(--mono);color:var(--mut)}
+.ch.past{background:var(--okbg);border-color:var(--okbd);color:var(--ok)}.ch.act{background:var(--ambg);border-color:var(--ambd);color:var(--am)}.ch.fut{opacity:.55}.ch.lit{border-style:dashed;border-color:var(--erbd);color:var(--er)}
+.rt{padding:16px;gap:12px}.srcbox{background:var(--sf2);border-radius:10px;padding:11px;font:500 11.5px/1.85 var(--mono);color:var(--mut);overflow-wrap:anywhere;word-break:break-all}
+.prf{border:1px solid var(--okbd);background:var(--okbg);border-radius:10px;padding:11px}.prf.warn{border-color:var(--erbd);background:var(--erbg)}
+.prf strong{color:var(--ok);font-size:11.5px}.prf.warn strong{color:var(--er)}.prf p{margin:5px 0 0;color:#41564a;font-size:11px;line-height:1.5}
+.fcts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fct{background:var(--sf2);border-radius:9px;padding:8px 10px}
+.fct b{display:block;font:750 13px/1.1 var(--mono)}.fct span{display:block;font:700 9.5px/1 var(--sans);color:var(--mut);text-transform:uppercase;margin-top:4px}
+.zcard{background:var(--sf);border-radius:14px;padding:16px;margin-bottom:12px}
+.zdig{font:500 14px/1.75 var(--mono);word-break:break-all;letter-spacing:.02em;margin:3px 0 8px}
+.blk{padding:1px 0;cursor:pointer;border-radius:2px}.blk.sep{outline:1.5px dashed var(--ink);outline-offset:-1px}.blk.hl{outline:2.5px solid var(--ink);box-shadow:0 0 0 2px var(--sf);position:relative;z-index:2}.gap{opacity:.42}
+.znote{padding-top:8px;border-top:1px dashed var(--ln);font:11.5px/1.5 var(--mono);color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font:750 10.5px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);border-bottom:2px solid var(--ink)}
+.mat10{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px}
+.mc{aspect-ratio:1.35;border-radius:5px;display:grid;place-items:center;font:700 10.5px/1 var(--mono);background:var(--sf2);border:1px solid var(--ln);color:var(--mut)}.mc.forb{background:var(--erbg);border-color:var(--erbd);color:var(--er)}
+.meter{display:grid;gap:9px;margin-top:12px}.mrow{display:grid;grid-template-columns:170px 1fr 58px;gap:10px;align-items:center;font-size:12px}
+.mbar{height:10px;background:var(--sf2);border:1px solid var(--ln);border-radius:99px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:99px}
+dialog{padding:0;border:0;background:0;max-width:min(1120px,calc(100vw - 28px));width:100%;max-height:88vh;overflow:visible}dialog.sm{max-width:min(660px,calc(100vw - 28px))}
+dialog::backdrop{background:rgba(15,17,14,.46);backdrop-filter:blur(3px)}
+.ovc{max-height:88vh;background:var(--bg);border-radius:18px;box-shadow:0 28px 80px rgba(0,0,0,.24);padding:20px;gap:12px;border:1px solid var(--ln)}
+.ovg{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px;padding:2px}
+.ovi{border-radius:10px;background:var(--sf);text-align:left;padding:10px;gap:4px}.ovi:hover{border-color:var(--ink)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:.18s;background:var(--ink);color:#fff;padding:9px 15px;border-radius:99px;font:650 12px/1 var(--sans);z-index:80}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:1120px){.wk{grid-template-columns:210px minmax(300px,1fr)}.rt{grid-column:2;display:grid;grid-template-columns:1fr 1fr;align-items:start}.rt>.bet,.rt>.leg{grid-column:1/-1}.orig-grid,.grid2{grid-template-columns:1fr}}
+@media(max-width:740px){.hero,.wk{grid-template-columns:1fr}.side{order:2}.st{order:1;padding:14px}.rt{order:3;grid-column:auto;display:flex}.blist{height:210px}.mrow{grid-template-columns:120px 1fr 48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="mark">469<i></i></div><div><div class="ey">Reconstrução Forense · Tibia 2001</div><b style="font-size:13.5px">Win98 Calc + Ctrl+C / Ctrl+V</b></div></div>
+  <nav class="nav" role="tablist"><button data-tab="orig" aria-selected="true">01 · A Origem</button><button data-tab="play">02 · Player 71/71</button><button data-tab="lore">03 · Ctrl+C / Ctrl+V</button><button data-tab="sci">04 · Prova &amp; Auditoria</button></nav>
+  <div class="row"><span id="statusPill" class="pill ok"><span class="dot"></span><span id="statusTxt">CALCULANDO...</span></span><button class="btn sm" id="audBtn">🔒 Auditar RAW</button></div>
+</div></header>
+
+<div class="wrap">
+  <section id="tab-orig">
+    <div class="hero">
+      <div><div class="ey">Descoberta Combinada · u/001745506493 (Win98 Calc) + @lorezinho (Padrões TibiaBR)</div><h1 class="h1">4 cliques na calculadora.<br>71 livros por recorte e cola.</h1><p class="mut" style="max-width:740px;margin:8px 0 0">Não existe cifra, alfabeto nem mensagem oculta. Todos os <b>11.408 dígitos</b> da biblioteca de Hellgate nascem de <b>4 telas da Calculadora do Windows 98</b> (precisão de 33 dígitos) picotadas e replicadas com <b>Ctrl+C / Ctrl+V</b>. Aperte os 5 botões abaixo e veja ao vivo.</p></div>
+      <div class="kpis" id="origKpis"></div>
+    </div>
+    <div class="orig-grid">
+      <div class="calc">
+        <div class="calc-top"><span class="calc-logo">Win98 Calc · BigInt 60→33d</span><span class="calc-deg">DEG · 33 SIG</span></div>
+        <div class="lcd"><div class="lcd-op"><span id="lcdStep">PASSO 0 / 4 · PRONTO</span><span id="lcdLen">1 dígito</span></div><div class="lcd-val" id="lcdVal">1</div></div>
+        <div class="c-keys" id="calcKeys"><button class="ck numk" data-k="0">1<small>entrada</small></button><button class="ck" data-k="1">tan<small>tela T</small></button><button class="ck" data-k="2">sin<small>tela S</small></button><button class="ck" data-k="3">dms<small>tela D</small></button><button class="ck" data-k="4">ln<small>tela L</small></button></div>
+        <div class="bet" style="margin-top:14px"><button class="btn acc sm" id="calcAuto">▶ Executar 1→tan→sin→dms→ln</button><button class="btn sm" id="calcRst" style="background:#32342f;color:#e5e5df;border-color:#494c45">↺ Zerar</button></div>
+        <div id="winDiff" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#1a1b18;border:1px solid #353732;font-size:11.5px;color:#c9ccc2;line-height:1.5"></div>
+      </div>
+      <div class="col" style="gap:16px">
+        <div class="card"><div class="bet"><div><div class="ey">Prova 1 · As 4 telas geradas ao vivo (0 constantes embutidas)</div><b style="font-size:15px">139 dígitos originais — clique numa tela para inspecionar</b></div><span class="bdg ok" id="calcVer">BigInt EXATO</span></div><div class="scr-list" id="scrList"></div></div>
+        <div class="card"><div class="bet"><div><div class="ey">Prova 2 · A Arma Fumegante (Livro #6 · Estante 4 · 63 dígitos)</div><b style="font-size:15px">Todos os 34/34 dígitos de <span class="mono">tan(1°)</span> picotados em 6 pedaços — sem faltar 1 dígito</b></div><button class="btn pri sm" id="b6Anim">▶ Montar Livro #6</button></div>
+          <p class="mut sm" style="margin:6px 0 10px">Os 6 blocos amarelos abaixo formam uma <b>partição exata de 100% de tan(1°)</b> (<span class="mono">0174 | 550649 | 28217 | 58 | 576512889521972 | 78</span>), embaralhados no Bloco de Notas com 3 cortes de <span class="mono">sin</span> e 1 corte de <span class="mono">ln</span>.</p>
+          <div class="ey" style="margin-top:8px">tan(1°) original (34 dígitos — clique nos blocos para rastrear)</div><div class="b6-wrap" id="b6Tan"></div>
+          <div class="ey" style="margin-top:10px">Livro #6 em Hellgate (63 dígitos — 100% idêntico ao jogo)</div><div class="b6-wrap" id="b6Book"></div>
+          <div class="bet" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><span class="sm mut" id="b6Msg">Clique em qualquer bloco para ver de onde ele veio e onde caiu.</span><button class="btn sm" id="goPlayBtn">Abrir Player dos 71 Livros →</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-play" hidden>
+    <div class="hero" style="padding:20px 0 16px">
+      <div><div class="ey">Bancada de Montagem Causal (DAG)</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">Veja os 71 livros nascerem, passo a passo.</h2><div class="row" style="margin-top:10px"><div class="seg" id="modeSeg"><button data-m="opt" id="optBtn" class="on">⚡ Ótima (0 literais)</button><button data-m="strict">🔬 Rigor Científico (≥4d / ≥6d)</button><button data-m="v3">📦 Clássica v3 (640 ops)</button></div><span class="xs mut" id="modeNote"></span></div></div>
+      <div class="kpis"><div class="kpi"><b id="mBk">01/71</b><span>Livro Atual</span></div><div class="kpi"><b id="mOp">—</b><span>Recortes</span></div><div class="kpi"><b id="mLit">—</b><span>Literais</span></div><div class="kpi"><b id="mCov">—</b><span>Cópia Pura</span></div></div>
+    </div>
+    <div class="bar"><i id="gBar"></i></div><div class="bet xs mut" style="margin:6px 0 14px;font-weight:700"><span id="gLbl"></span><span id="gPct">0%</span></div>
+    <div class="wk">
+      <aside class="card side"><div class="bet" style="margin-bottom:8px"><span class="ey">Ordem Causal (DAG)</span><button class="btn sm" id="oAll">Mapa 71 ↗</button></div><div class="blist col" id="bList"></div></aside>
+      <section class="card st col">
+        <div class="bet" style="align-items:start"><div><div class="ey" id="sTag"></div><div class="bt" id="bTit"></div><div class="xs mut" id="bInf" style="margin-top:3px"></div></div><span class="bdg am" id="bSts">EM CONSTRUÇÃO</span></div>
+        <div class="box"><div class="bet" style="margin-bottom:8px"><span class="ey">Destino · Bloco de Notas (Ctrl+V)</span><div class="row"><span class="xs mono mut" id="bCnt"></span><button class="btn sm" id="cpBk">📋 Copiar</button></div></div><div class="dig" id="bDig" aria-live="polite"></div><div class="bet xs mut" style="margin-top:8px"><span id="bSay"></span><span id="bPct" class="mono"></span></div><div class="bar" style="margin-top:6px"><i id="bBar"></i></div></div>
+        <div><div class="bet" style="margin-bottom:6px"><b class="sm">Sequência de operações deste livro</b><span class="xs mono mut" id="oCnt"></span></div><div class="strip" id="oStr"></div></div>
+        <div class="bet" style="gap:8px"><div class="row"><button class="btn" id="pBk">|‹ Livro</button><button class="btn" id="pSt">‹ Passo</button><button class="btn pri" id="playBtn"></button><button class="btn" id="nSt">Passo ›</button><button class="btn" id="nBk">Livro ›|</button></div><div class="row"><select id="spd" aria-label="Velocidade"><option value="1400">0,5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="180">4×</option><option value="80">8×</option><option value="35">16×</option></select><button class="btn" id="rst">↺ Reiniciar</button></div></div>
+        <div class="xs mut">Atalhos: <b>Espaço</b> play/pause · <b>←/→</b> passo · <b>Shift+←/→</b> livro · <b>Home</b> início · <b>End</b> concluir livro</div>
+      </section>
+      <aside class="card rt col">
+        <div class="bet"><span class="ey">Raio-X do Ctrl+C</span><span class="xs mono mut" id="oNum"></span></div>
+        <div><b id="aTit" style="font-size:13.5px"></b><div class="xs mut" id="sSub" style="margin-top:2px"></div><div class="srcbox" style="margin-top:8px"><div id="sDig"></div><div class="xs mut" id="sRng" style="margin-top:6px"></div></div></div>
+        <div><div class="ey" style="margin-bottom:6px">Verificação de Encaixe</div><div class="prf" id="prfBox"><strong>✓ <span id="pTit"></span></strong><p id="pTxt"></p></div></div>
+        <div class="fcts"><div class="fct"><b id="fLen"></b><span>Tamanho</span></div><div class="fct"><b id="fDst"></b><span>Destino</span></div><div class="fct"><b id="fSrc"></b><span>Origem</span></div><div class="fct"><b id="fTyp"></b><span>Tipo</span></div></div>
+        <div class="leg col xs mut" style="gap:5px;padding-top:6px;border-top:1px solid var(--ln)"><div class="ey">Legenda</div><div class="row"><span class="bdg am">Ativo</span> Recorte em execução</div><div class="row"><span class="bdg ok">Colado</span> Blocos já aplicados</div><div class="row"><span class="bdg er">Residual</span> Fora do limiar (Rigor / v3)</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-lore" hidden>
+    <div class="hero" style="padding:20px 0 16px">
+      <div><div class="ey">Crédito Histórico · Padrões "@lorezinho" (TibiaBR) × Motor Estrutural zz6</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">A assinatura macroscópica do Ctrl+C / Ctrl+V.</h2><p class="mut" style="max-width:760px;margin:6px 0 0">Antes mesmo da calculadora ser descoberta, os padrões mapeados por <b>@lorezinho</b> já mostravam que os livros eram <b>clonados, fatiados, trocados de ordem ("sanduíches") e colados uns dentro dos outros</b> no Bloco de Notas. Nenhuma língua ou cifra gera anagramas exatos de 272 dígitos em 3 blocos inteiros. Clique em qualquer bloco colorido para sincronizar A × B.</p></div>
+      <div class="kpis" id="loreKpis"></div>
+    </div>
+    <div class="bet" style="margin-bottom:14px"><div class="row" id="zTabs"></div><div class="row"><input class="inp" id="zQ" placeholder="Filtrar #livro, est. ou dígitos..." style="width:210px"><button class="btn sm" id="zCmpBtn">🔬 Comparador Livre A×B</button></div></div>
+    <div id="zCmpBox" class="card" style="margin-bottom:14px" hidden></div>
+    <div id="zView"></div>
+  </section>
+
+  <section id="tab-sci" hidden>
+    <div class="hero" style="padding:20px 0 16px">
+      <div><div class="ey">Refutação Estatística &amp; Criptográfica · Real vs Controle Embaralhado</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">Prova irrefutável contra o acaso.</h2><p class="mut" style="max-width:760px;margin:6px 0 0">Se alguém disser <i>"com pares de 2 dígitos você monta qualquer coisa"</i>, mostre esta tela. Rodamos o <b>exato mesmo algoritmo</b> nos 71 livros reais de Hellgate e num <b>controle embaralhado</b> (mesmos tamanhos, mesmas frequências de dígitos), além do auditor ao vivo p/ textos pós-2001.</p></div>
+      <div class="row"><button class="btn" id="cpMd">📋 Copiar Relatório .md</button><button class="btn pri" id="dlMd">⬇ Baixar .md</button></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="ey">Experimento 1 · Mesmo Motor: 71 Reais vs 71 Embaralhados</div><b style="font-size:15px;display:block;margin:4px 0 12px">Comparação direta (com 2d e rigor ≥4d/≥6d)</b><div id="sciCompTbl"></div></div>
+      <div class="card"><div class="ey">Experimento 2 · Cobertura Direta da Calculadora (0 cópias entre livros)</div><b style="font-size:15px;display:block;margin:4px 0 12px">Trechos longos diretos de T, S, D, L — Real vs Acaso</b><div id="sciDirectTbl"></div><div class="prf" style="margin-top:12px"><strong>Recorde contínuo: <span id="maxRunTxt"></span></strong><p id="maxRunSub"></p></div></div>
+      <div class="card"><div class="ey">Experimento 3 · Os 20 Bigramas Proibidos (A "Impressão Digital da Tesoura")</div><b style="font-size:15px;display:block;margin:4px 0 6px">20 pares nunca existem em T, S, D, L — no texto real, só surgem nas costuras</b><p class="xs mut" style="margin:0">Ao acaso (ou digitado à mão, como Avar Tar / Evil Eye / enquete 2020), esses 20 pares aparecem em <b>~20%</b> das transições. Nos 71 livros de Hellgate, despencam — provando que até os trechos picotados vieram da calculadora.</p><div class="meter" id="forbMeter"></div><div class="mat10" id="forbMat"></div><div class="xs mut" style="margin-top:8px">Em <b style="color:var(--er)">terracota</b>: os 20 bigramas ausentes de <span class="mono">T, S, D, L</span> (<span class="mono" id="forbList"></span>).</div></div>
+      <div class="col" style="gap:16px">
+        <div class="card"><div class="ey">Experimento 4 · Detector de Texto 469 Externo (Pós-2001 / Avar Tar / Enquete)</div><b style="font-size:15px;display:block;margin:4px 0 8px">Detecta na hora: sessão Win98 (2001) vs digitado à mão (~20% proibidos)</b><textarea class="inp mono" id="extIn" rows="3" style="width:100%" placeholder="Cole qualquer texto 469 aqui (Evil Eye, Avar Tar, enquete 2020...)"></textarea><div class="bet" style="margin-top:8px"><div class="row"><button class="btn sm" id="exB6">Testar Livro #6</button><button class="btn sm" id="exRnd">Testar Aleatório</button></div><button class="btn pri sm" id="exGo">Analisar</button></div><div id="extOut" class="xs mut" style="margin-top:8px"></div></div>
+        <div class="card"><div class="ey">Experimento 5 · Prova Criptográfica Não-Circular (FIPS 180-4)</div><b style="font-size:15px;display:block;margin:4px 0 8px">Zero bytes do corpus RAW armazenados neste HTML</b><p class="xs mut" style="margin:0 0 10px">Este arquivo computa <span class="mono">1→tan→sin→dms→ln</span> em <span class="mono">BigInt</span>, aplica os recortes/colagens e reconstrói os 71 livros do zero. Confira contra a TibiaWiki ou SHA-256:</p><div class="srcbox"><div class="bet"><span class="ey">SHA-256 Canônico (71 linhas estante:dígitos)</span><button class="btn sm" id="cpSha2">Copiar SHA</button></div><div id="sciSha" style="margin-top:6px;color:var(--ink);font-weight:700"></div></div><div class="bet" style="margin-top:12px"><span class="xs mut" id="sciBoot"></span><button class="btn pri sm" id="audBtn2">🔒 Abrir Auditor RAW/SHA</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bet xs mut" style="margin-top:34px;padding-top:14px;border-top:1px solid var(--ln)">
+    <div class="row"><span class="dot" style="color:var(--ok)"></span><span id="footInfo"></span><button class="lnk" id="footSha"></button></div>
+    <span>Offline · 0 dependências · Créditos: @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)</span>
+  </footer>
+</div>
+
+<dialog id="ov"><div class="ovc col"><div class="bet"><div><div class="ey">Mapa Causal Completo</div><b style="font-size:20px">Todos os 71 livros (<span id="ovMode"></span>)</b></div><div class="row"><input class="inp" id="ovQ" placeholder="Filtrar reg, estante ou lit..." style="width:205px"><button class="btn sm x">✕</button></div></div><div class="ovg" id="ovG"></div></div></dialog>
+<dialog id="audOv" class="sm"><div class="ovc col"><div class="bet"><div><div class="ey">Prova Não-Circular (FIPS 180-4)</div><b style="font-size:19px">Auditar contra RAW da TibiaWiki ou SHA-256</b></div><button class="btn sm x">✕</button></div><div class="srcbox"><div class="bet"><span class="ey">SHA-256 gerado ao vivo (71 linhas est:dígitos)</span><button class="btn sm" id="cpSha">Copiar</button></div><div id="audSha" style="margin-top:5px;color:var(--ink);font-weight:700"></div></div><textarea class="inp mono" id="audIn" rows="5" placeholder="Cole o SHA-256 (64 hex) OU as 71 linhas RAW (estante:dígitos) para validar 71/71 sem circularidade..."></textarea><div class="bet"><div class="xs mut" id="audOut">Pronto para auditar.</div><button class="btn pri" id="audGo">Validar 71/71 agora</button></div></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const T0=performance.now(), E={}, nf=new Intl.NumberFormat('pt-BR').format, p2=n=>(n<10?'0':'')+n, pc=x=>x.toFixed(1).replace('.',',')+'%';
+for(const e of document.querySelectorAll('[id]'))E[e.id]=e;
+
+/* 1. Win98 Calc pura em BigInt (60d -> 33d / 32d) */
+const W98=(()=>{
+  const S=10n**60n, at=(m,sg)=>{let t=S/m,r=t,g=1n,m2=m*m;for(let k=3n;t;k+=2n){t/=m2;const a=t/k;if(!a)break;g*=sg;r+=g*a}return r},
+    tr=(x,c)=>{let t=c?S:x,r=t,x2=x*x/S;for(let k=1n;t;k++)r+=t=-(t*x2)/(S*(2n*k-c)*(2n*k+1n-c));return r},
+    ln1=m=>{let z=(m-S)*S/(m+S),z2=z*z/S,t=z,r=z;for(let k=3n;t;k+=2n){t=t*z2/S;const a=t/k;if(!a)break;r+=a}return 2n*r};
+  const PI=16n*at(5n,-1n)-4n*at(239n,-1n), L10=6n*at(3n,1n)+2n*at(9n,1n), r1=PI/180n;
+  const t=tr(r1,0n)*S/tr(r1,1n), s=tr(t*PI/(180n*S),0n), d=s*36n/100n, l=4n*L10-ln1(d*10000n);
+  const f=(v,n,ng)=>{const st=v.toString().padStart(61,'0'),il=st.length-60;let nz=0;while(st[nz]==='0')nz++;let r=(BigInt(st.slice(nz,nz+n))+(st[nz+n]>='5'?1n:0n)).toString();if(r.length>n){nz--;r=r.slice(0,n)}const sg=ng?'-':'';return nz>=il?{d:sg+'0.'+'0'.repeat(nz-il)+r,n:'0'.repeat(nz-il)+r}:{d:sg+r.slice(0,il-nz)+'.'+r.slice(il-nz),n:r}};
+  return{T:f(t,33,0),S:f(s,33,0),D:f(d,33,0),L:f(l,33,1),T32:f(t,32,0),S32:f(s,32,0),D32:f(d,32,0),L32:f(l,32,1)};
+})();
+const C={T:W98.T.n,S:W98.S.n,D:W98.D.n,L:W98.L.n}, CK=['T','S','D','L'], CL={T:'tan(1°)',S:'sin(tan)',D:'dms(sin)',L:'ln(dms)'};
+const TP={calc:['Copiar da calculadora · ','Calculadora'],book:['Copiar de outro livro','Outro livro'],self:['Repetir trecho já montado','Autocópia'],lit:['Literal / residual','Residual']};
+const SH=[2,2,2,3,3,4,4,6,6,6,8,11,11,13,13,13,16,16,26,29,29,29,30,30,33,33,33,36,36,37,37,41,42,42,45,47,48,52,52,54,55,56,58,60,60,61,62,63,63,63,64,65,65,66,66,67,68,70,70,70,70,71,71,72,73,74,74,74,75,76,76];
+const R_V3=`9|T27.7 S11.3 S27.2 T28.2 L1.3 T20.2 L0.4 T0.2 T24.2 D30.2 T26.6
+13|T17.4 9.0.29 T26.7 T23.2 S11.3 S8.2 S14.5 T21.2 S12.3 T16.2
+6|T0.3 S5.12 T10.5 T32.2 S3.3 T17.15 T20.2 S17.4 T15.2 T4.6 L0.9
+71|D17.2 L27.3 S21.4 T23.4 L11.3 S7.2 S30.4 T12.2 S6.2 L3.2 T6.2 T15.2 S20.2 S30.2 S15.2 S31.5 T28.2 L23.2 L0.10 T23.7 L0.3 L5.2 T19.7 L9.3 T21.2 D28.2 T23.2 S11.3 T23.2 T30.2 S27.2 T21.4
+15|S11.2 T17.9 T5.2 T19.8 L4.4 S26.2 T20.10 S31.4 L6.3 T15.2 S30.5 T20.2 S23.3 T5.2 L0.7 S27.2 @22.45 S11.2 T17.2
+8|T17.2 T31.2 T16.2 T30.2 S31.3 T16.3 T7.2 L6.18 T9.3 71.37.25 71.45.8 T19.9 L6.6 S32.2 L0.7 T17.5 L13.4 T32.2 S3.2 S16.3 S12.2 S7.2 S30.5
+46|L8.4 T26.4 D28.2 8.77.19 T17.4 S5.2 L4.7 L1.3 D1.3 D20.6 T26.2 D32.2 T21.9 S28.2 T13.2 9.17.14 D18.2 L14.5 S31.5 L3.5 S23.2 D30.2 T17.4 S5.3 L27.2 T20.2 L0.3 T23.3
+36|L14.5 D29.2 S5.3 T30.2 S31.5 S33.2 T20.2 S11.2 15.45.10 6.21.10 T10.5 D7.2 8.107.8 71.0.66
+52|T27.6 S18.4 D10.2 71.21.11 S31.3 S12.2 15.15.10 L11.2 L25.4 L19.7 6.45.10 S20.3 L8.3 46.91.11 S23.4 D32.2 46.110.10 T23.7 D28.2 46.58.10 S11.2 T17.4 T26.2 L6.5
+67|46.33.22 46.69.18 36.0.60 71.33.26
+34|71.33.36 36.1.45 D27.4 T20.2 S23.2 T3.2 S24.9 8.97.8 L22.3 T22.7 L21.5 L6.6
+49|67.16.19 T26.3 13.1.10 S3.6 T18.3 S27.4 L7.2 S31.4 S33.3 67.35.65 L6.2 S5.3 S31.2 T27.3 T32.2 T15.5
+1|S30.5 8.0.35 T22.9 L13.2 L6.5 52.38.14 71.2.11 52.0.17 8.36.39
+31|D12.2 T10.2 T31.3 S14.5 T28.2 L14.2 L10.2 S12.3 T16.2 D17.2 T20.2 S17.2 S32.2 S5.2 L6.8 T4.2 S5.2 L4.4 S33.2 T20.2 L0.2 T12.2 T21.3 T23.2 S3.3 L7.4 T29.4 S8.2 S19.2 T0.2 L15.2 T20.2 T15.2 L21.2 S25.3 T15.3 D28.3 T3.2 34.84.39
+35|71.69.22 15.25.13 L2.5 1.2.19 T27.3 S21.2 L25.3 D10.8 T21.2 L17.4 S21.2 T15.2 49.18.36 T28.2 T23.2 L24.2 T14.2 S32.2 T12.2 S31.2 T20.2
+40|31.6.8 34.93.10 31.67.40 34.103.19 T29.2 T9.3 L18.2 31.14.53
+44|T19.2 L2.3 S22.2 D5.7 31.0.123
+60|T24.3 52.0.119 8.77.15
+2|8.49.55 31.61.14 44.7.12 T14.7 35.75.53
+58|L3.2 D10.2 31.13.29 31.79.58 L6.8 S33.2 9.4.13 T19.5 8.86.8 S30.5 T30.2 S31.3 L7.4
+4|13.7.46 71.13.8 31.49.8 52.61.31 S32.3 T26.6 52.102.15 15.13.26
+17|60.26.96 46.10.23 67.0.24
+42|17.30.88 6.2.13 L16.2 T12.2 L29.4 D4.6 S21.3 D32.4 T16.3 49.26.9 S24.4 T15.5 S28.2
+65|42.0.145
+38|35.52.84 L2.3 D10.2 T3.2 T16.2 S31.2 1.46.10 4.46.13 52.65.8 T28.2 S2.2 L1.3 T6.2 T17.2 T28.2 L2.2 S11.5
+11|S22.2 S12.3 36.49.10 L1.8 1.46.37 8.56.19 1.3.43 1.83.28
+39|17.1.29 42.0.122
+28|67.47.57 8.37.31 4.40.14 31.49.30 42.88.14 T26.5 T12.2 T31.2
+48|58.45.96 L2.2 T7.2 38.84.62 L2.4 S33.2
+69|D5.2 T15.2 42.1.143 S11.4 S25.7 S24.3 L2.2 S3.2 L11.2 T7.2
+56|35.29.23 38.0.146
+10|42.133.11 38.78.9 11.0.13 1.0.137
+26|S3.6 58.30.15 49.38.11 S23.2 L2.2 T19.2 58.3.18 34.89.25 L0.2 S27.2 T28.2 35.116.12 31.30.9 T16.3 38.75.13 58.94.13 S33.2 T3.2 T3.2 34.115.11 58.116.21
+7|10.26.105 8.36.71
+27|26.5.10 S20.2 T20.2 T21.2 S19.3 S31.2 T6.2 D24.2 S33.2 S17.2 S27.3 26.70.34 L28.2 T20.2 '3 T26.2 T16.2 26.17.29 T16.2
+33|T29.2 T16.2 T16.5 T28.3 D18.2 52.0.12 67.6.25 36.49.42
+21|67.37.8 36.5.84
+55|38.67.18 58.0.108
+66|60.19.8 17.1.118
+12|2.29.59 35.75.54 S27.3 L14.2 38.104.9 T31.3 S3.2 D32.2
+45|48.32.65 49.119.9 33.0.26 67.6.34
+18|58.10.67 45.0.73
+24|S11.2 T17.3 T4.2 52.59.15 52.10.40 S2.2 8.78.10 T1.2 S18.2 52.98.15 46.22.14 S20.3 52.50.9 52.77.21
+23|60.8.18 17.0.122
+51|31.11.68 58.33.73
+20|18.54.13 45.0.131
+53|17.103.16 67.0.47 69.108.58 38.128.18 S5.3 T19.2 L2.3 S22.2
+64|T29.2 S5.8 53.85.53 28.80.52 28.141.14 42.105.22
+68|28.79.76 53.63.75
+41|45.31.46 L5.3 28.0.111
+14|6.12.48 58.91.9
+43|T27.2 D5.2 35.67.14 T23.3 S2.2 S32.2 38.53.34 71.31.36 71.87.9 D28.2 T23.3 T3.2 L5.4 T17.2 71.70.11 35.81.24 L2.3 35.45.22
+22|71.31.67 56.0.110
+50|33.8.22 71.2.55 35.73.12 T28.2 22.26.85 35.124.9 S27.2
+37|36.0.9 36.30.44 71.46.20 36.0.30 71.28.38 36.11.52 71.16.12 71.3.43
+70|S24.5 20.0.113 67.6.92
+16|2.21.40 1.63.36 10.23.53 2.61.8 L24.2 S5.2 8.58.12 12.41.73 1.53.10 1.43.8 71.36.22
+25|L18.2 33.3.10 22.51.124 58.0.137
+19|37.124.28 37.153.40 S5.2 T23.3 L3.2 T26.3 L5.4 L24.2 S27.3 L0.4 S20.2 T3.2 T28.2 37.62.44 37.73.32 71.34.11 37.106.42 L23.2 L0.2
+3|T32.2 53.118.30 L0.3 S5.2 46.33.9 T21.4 41.10.63 S23.9 42.134.9 T26.2
+5|4.37.80 15.13.52 31.82.8 T15.10 38.104.24
+61|53.44.98 44.0.18 25.0.155
+62|69.142.27 44.0.119 70.0.126
+32|T32.2 S19.3 D10.2 53.61.9 23.7.114 53.0.61 61.26.83
+30|70.0.210 71.0.71
+47|62.139.8 30.1.278
+29|25.2.242 41.0.48 T19.4
+54|53.25.19 61.0.234
+63|51.0.141 62.0.52 45.29.79
+57|'6 D12.2 T14.2 D28.2 S33.2 T3.2 S8.2 S19.2 T0.2 '3 T31.2 T3.2 T28.2 S15.2 31.82.16 31.73.17 S16.2 31.84.8 31.80.18 31.75.9 T3.2 S4.2 S8.2 @35.8 L21.3 S9.2
+59|53.15.29 61.0.239`;
+
+const sha256=s=>{const K=new Int32Array(64),H=new Int32Array(8);for(let q=2,k=0,i;k<64;q++){for(i=2;i*i<=q&&q%i;i++);if(i*i>q){if(k<8)H[k]=Math.sqrt(q)%1*4294967296;K[k++]=Math.cbrt(q)%1*4294967296}}const bt=new TextEncoder().encode(s),L=bt.length,n=L+72&~63,m=new Uint8Array(n);m.set(bt);m[L]=128;const dv=new DataView(m.buffer);dv.setUint32(n-8,L>>>29);dv.setUint32(n-4,L<<3);const w=new Int32Array(64),rr=(x,k)=>x>>>k|x<<32-k;for(let o=0;o<n;o+=64){let i=0;for(;i<16;i++)w[i]=dv.getInt32(o+i*4);for(;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(rr(x,7)^rr(x,18)^x>>>3)+w[i-7]+(rr(y,17)^rr(y,19)^y>>>10)}let[a,b,c,d,e,f,g,h]=H;for(i=0;i<64;i++){const t1=h+(rr(e,6)^rr(e,11)^rr(e,25))+(e&f^~e&g)+K[i]+w[i]|0,t2=(rr(a,2)^rr(a,13)^rr(a,22))+(a&b^a&c^b&c)|0;h=g;g=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}const u=[a,b,c,d,e,f,g,h];for(i=0;i<8;i++)H[i]+=u[i]}return Array.from(H,x=>(x>>>0).toString(16).padStart(8,0)).join('')};
+const FORB=new Set([...Array(100)].map((_,d)=>p2(d)).filter(g=>!CK.some(k=>C[k].includes(g))));
+const CMAP=new Map(); CK.forEach((k,ki)=>{for(let i=0,s=C[k];i<s.length;i++)for(let L=2;i+L<=s.length;L++){const u=s.slice(i,i+L);if(!CMAP.has(u))CMAP.set(u,{ki,k,e0:i+L})}});
+const tagS=(ops,b)=>{for(const o of ops){const a=o.d0&&FORB.has(b.slice(o.d0-1,o.d0+1))?b.slice(o.d0-1,o.d0+1):'',z=o.d1<b.length&&FORB.has(b.slice(o.d1-1,o.d1+1))?b.slice(o.d1-1,o.d1+1):'';o.fb=a&&z&&a!==z?a+', '+z:a||z}};
+
+/* 2. Bootstrap não-circular (0 bytes de RAW) */
+const V3=(()=>{
+  const B=[],BY=Array(72),E=[],P=[0],O=[];let op=0,dg=0,lo=0,ld=0;
+  R_V3.split('\n').forEach((ln,st)=>{
+    const[rS,oS]=ln.split('|'),row=+rS,ops=[],cnt={calc:0,book:0,self:0,lit:0};let b='';
+    for(const tk of oS.split(' ')){
+      let tp,sb=null,s0=null,L,t,src,c0=tk[0];
+      if(c0==="'"){tp='lit';t=tk.slice(1);L=t.length;src='LIT';lo++;ld+=L}
+      else if(c0==='@'){[s0,L]=tk.slice(1).split('.').map(Number);tp='self';sb=row;t=b.slice(s0,s0+L);src='SELF'}
+      else if(C[c0]){[s0,L]=tk.slice(1).split('.').map(Number);tp='calc';t=C[c0].slice(s0,s0+L);src=c0}
+      else{[sb,s0,L]=tk.split('.').map(Number);tp='book';t=BY[sb]?.text.slice(s0,s0+L)||'';src='#'+sb}
+      if(t.length!==L)E.push(`#${row}.${ops.length+1}`);
+      cnt[tp]++;ops.push({n:ops.length+1,tp,d0:b.length,d1:b.length+L,L,src,sb,s0,e0:s0==null?null:s0+L,t,fb:''});b+=t;
+    }
+    tagS(ops,b);op+=ops.length;dg+=b.length;P.push(op);O.push(row-1);
+    B.push(BY[row]={step:st+1,row,shelf:SH[row-1],len:b.length,text:b,ops,cnt});
+  });
+  return{BOOKS:B,BY,pref:P,ord:O,totOps:op,totDig:dg,litOps:lo,litDig:ld,covDig:dg-ld,errs:E};
+})();
+const CANON=Array.from({length:71},(_,i)=>V3.BY[i+1].text), CBOOKS=CANON.map((t,i)=>({id:i+1,shelf:SH[i],t})), SHA=sha256(SH.map((s,i)=>s+':'+CANON[i]).join('\n'));
+
+/* 3. SAM + DP Exata + evalRange Incremental O(Δ) + Otimizador Determinístico 0-LIT */
+const buildSAM=d=>{const n=d.length,M=2*n+2,nx=new Int32Array(M*10),lk=new Int32Array(M),ln=new Int32Array(M),fp=new Int32Array(M);lk[0]=-1;for(let i=0,sz=1,la=0;i<n;i++){const c=d[i],u=sz++;ln[u]=ln[la]+1;fp[u]=i;let p=la;while(~p&&!nx[p*10+c])nx[p*10+c]=u,p=lk[p];if(!~p)lk[u]=0;else{const q=nx[p*10+c];if(ln[p]+1===ln[q])lk[u]=q;else{const cl=sz++;ln[cl]=ln[p]+1;fp[cl]=fp[q];lk[cl]=lk[q];nx.copyWithin(cl*10,q*10,q*10+10);while(~p&&nx[p*10+c]===q)nx[p*10+c]=cl,p=lk[p];lk[q]=lk[u]=cl}}la=u}return{nx,lk,ln,fp}};
+const scanSAM=({nx,lk,ln,fp},d)=>{const n=d.length,a=new Uint16Array(n),e=new Uint16Array(n);for(let i=0,p=0,l=0;i<n;i++){const c=d[i];while(p&&!nx[p*10+c])p=lk[p],l=ln[p];nx[p*10+c]?(p=nx[p*10+c],l++):p=l=0;a[i]=l;e[i]=fp[p]}return{a,e}};
+function prep(texts){
+  const N=texts.length, D=texts.map(t=>Uint8Array.from(t,c=>c.charCodeAt(0)-48)), SAMS=D.map(buildSAM);
+  const SC=Array.from({length:N},()=>[]), OUT=Array.from({length:N},()=>[]), SF=[], CA=[], km=new Map(), cs=new Set();
+  D.forEach((d,b)=>{for(let i=0,v=0;i<d.length;i++){v=i<5?v*10+d[i]:(v%1e4)*10+d[i];if(i>=4){const a=km.get(v);a?(a[a.length-1]!==b&&a.push(b)):km.set(v,[b])}}});
+  for(const[,u]of km)if(u.length>1)for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){cs.add(u[i]<<8|u[j]);cs.add(u[j]<<8|u[i])}
+  for(const cd of cs){const u=cd>>8,v=cd&255,r=scanSAM(SAMS[u],D[v]);SC[v].push({u,...r});OUT[u].push({v,a:r.a})}
+  D.forEach((d,b)=>{
+    const n=d.length,sL=new Uint16Array(n),sE=new Uint16Array(n),t=texts[b],cL=new Uint8Array(n+1),cK=new Uint8Array(n+1),cE=new Uint8Array(n+1);
+    for(let st=4;st<=n-4;st++)for(let p=0;p<=st-4;p++){let k=0;while(p+k<st&&st+k<n&&d[p+k]===d[st+k])k++;if(k>=4)for(let L=4;L<=k;L++){const e=st+L-1;if(L>sL[e])sL[e]=L,sE[e]=p+L-1}}
+    for(let i=2;i<=n;i++){let bs=0,bk=0,be=0;for(let L=2;L<=36&&L<=i;L++){const h=CMAP.get(t.slice(i-L,i));if(!h)break;bs=L;bk=h.ki;be=h.e0}cL[i]=bs;cK[i]=bk;cE[i]=be}
+    SF.push({sL,sE}); CA.push({cL,cK,cE});
+  });
+  return{texts,SC,OUT,SF,CA};
+}
+const _dp=new Float64Array(360),_pT=new Uint8Array(360),_pL=new Uint16Array(360),_pS=new Int16Array(360),_pE=new Uint16Array(360),_bL=new Uint16Array(360),_bE=new Uint16Array(360),_bU=new Int16Array(360),_rk=new Int16Array(71);
+
+function evalRange(pr,ord,cfg,lo,hi,vec){
+  const N=ord.length,{texts,SC,SF,CA}=pr,{mc,mb,ms,st}=cfg,litPen=st?1e4:5e7;
+  for(let k=0;k<N;k++)_rk[ord[k]]=k;
+  let tot=0;
+  for(let k=lo;k<=hi;k++){
+    const v=ord[k],t=texts[v],n=t.length,{sL}=SF[v],{cL}=CA[v]; _bL.fill(0,0,n);
+    for(const s of SC[v])if(_rk[s.u]<k)for(let i=0;i<n;i++)if(s.a[i]>_bL[i])_bL[i]=s.a[i];
+    _dp[0]=0;
+    for(let i=1;i<=n;i++){
+      const ix=i-1; let bv=_dp[i-1]+litPen;
+      if(cL[i]>=mc)for(let L=mc;L<=cL[i];L++){const val=_dp[i-L]+(st?100:L>=4?1e5:L===3?100600:102200);if(val<bv)bv=val}
+      const blM=_bL[ix];
+      if(blM>=mb){const loL=Math.max(mb,blM-14);for(let L=loL;L<=blM;L++){const val=_dp[i-L]+(st?100:L>=8?99800:L>=5?100100:L===4?100500:101400);if(val<bv)bv=val}}
+      const sl=sL[ix];
+      if(sl>=ms){const loL=Math.max(ms,sl-10);for(let L=loL;L<=sl;L++){const val=_dp[i-L]+(st?101:100050);if(val<bv)bv=val}}
+      _dp[i]=bv;
+    }
+    const sc=_dp[n]; if(vec)vec[k]=sc; tot+=sc;
+  }
+  return tot;
+}
+function emitOrd(pr,ord,cfg){
+  const N=ord.length,{texts,SC,SF,CA}=pr,{mc,mb,ms,st}=cfg,litPen=st?1e4:5e7;
+  for(let k=0;k<N;k++)_rk[ord[k]]=k;
+  let op=0,dg=0,lo=0,ld=0; const B=[],BY=Array(N+1),P=[0],E=[];
+  for(let k=0;k<N;k++){
+    const v=ord[k],row=v+1,t=texts[v],n=t.length,{sL,sE}=SF[v],{cL,cK,cE}=CA[v]; _bL.fill(0,0,n);
+    for(const s of SC[v])if(_rk[s.u]<k)for(let i=0;i<n;i++)if(s.a[i]>_bL[i]){_bL[i]=s.a[i];_bE[i]=s.e[i];_bU[i]=s.u}
+    _dp[0]=0;
+    for(let i=1;i<=n;i++){
+      const ix=i-1; let bv=_dp[i-1]+litPen,bt=0,bl=1,bs=0,be=0;
+      if(cL[i]>=mc)for(let L=mc;L<=cL[i];L++){const val=_dp[i-L]+(st?100:L>=4?1e5:L===3?100600:102200);if(val<bv){bv=val;bt=1;bl=L;bs=cK[i];be=cE[i]}}
+      const blM=_bL[ix];
+      if(blM>=mb)for(let L=mb;L<=blM;L++){const val=_dp[i-L]+(st?100:L>=8?99800:L>=5?100100:L===4?100500:101400);if(val<bv){bv=val;bt=2;bl=L;bs=_bU[ix];be=_bE[ix]+1}}
+      const sl=sL[ix];
+      if(sl>=ms)for(let L=ms;L<=sl;L++){const val=_dp[i-L]+(st?101:100050);if(val<bv){bv=val;bt=3;bl=L;bs=v;be=sE[ix]+1}}
+      _dp[i]=bv;_pT[i]=bt;_pL[i]=bl;_pS[i]=bs;_pE[i]=be;
+    }
+    const raw=[]; for(let i=n;i>0;i-=_pL[i])raw.push({bt:_pT[i],L:_pL[i],bs:_pS[i],be:_pE[i],d0:i-_pL[i]});
+    raw.reverse(); const mg=[]; for(const r of raw){const p=mg[mg.length-1];if(st&&!r.bt&&p&&!p.bt)p.L+=r.L;else mg.push(r)}
+    const ops=[],cnt={calc:0,book:0,self:0,lit:0}; let b='';
+    for(const r of mg){
+      let tp,sb=null,s0=null,e0=null,src,tx;
+      if(!r.bt){tp='lit';src=st?'GAP':'LIT';tx=t.slice(r.d0,r.d0+r.L);lo++;ld+=r.L}
+      else if(r.bt===1){tp='calc';src=CK[r.bs];e0=r.be;s0=e0-r.L;tx=C[src].slice(s0,e0)}
+      else if(r.bt===2){tp='book';sb=r.bs+1;src='#'+sb;e0=r.be;s0=e0-r.L;tx=BY[sb].text.slice(s0,e0)}
+      else{tp='self';sb=row;src='SELF';e0=r.be;s0=e0-r.L;tx=b.slice(s0,e0)}
+      if(tx.length!==r.L)E.push(`Slice #${row}.${ops.length+1}`);
+      cnt[tp]++;ops.push({n:ops.length+1,tp,d0:b.length,d1:b.length+r.L,L:r.L,src,sb,s0,e0,t:tx,fb:''});b+=tx;
+    }
+    if(b!==t)E.push('Mismatch #'+row);
+    tagS(ops,b);op+=ops.length;dg+=b.length;P.push(op);
+    B.push(BY[row]={step:k+1,row,shelf:SH[v],len:b.length,text:b,ops,cnt});
+  }
+  return{BOOKS:B,BY,pref:P,ord,totOps:op,totDig:dg,litOps:lo,litDig:ld,covDig:dg-ld,errs:E};
+}
+function optOrd(pr,cfg,passes=2){
+  const N=pr.texts.length, base=Array.from({length:N},(_,i)=>i);
+  const byL=base.slice().sort((a,b)=>pr.texts[b].length-pr.texts[a].length);
+  const byC=base.slice().sort((a,b)=>{let sa=0,sb=0;for(const x of pr.CA[a].cL)if(x>=4)sa++;for(const x of pr.CA[b].cL)if(x>=4)sb++;return sb/pr.texts[b].length-sa/pr.texts[a].length});
+  const gr=net=>{
+    const cv=pr.texts.map(t=>new Uint8Array(t.length)), us=new Uint8Array(N), ord=[];
+    for(let st=0;st<N;st++){
+      let bu=-1,bs=-1e9;
+      for(let u=0;u<N;u++){
+        if(us[u])continue; let g=0, own=0;
+        for(const o of pr.OUT[u])if(!us[o.v])for(let i=0;i<o.a.length;i++)if(o.a[i]>=8&&!cv[o.v][i])g++;
+        if(net)for(let i=0;i<cv[u].length;i++)if(!cv[u][i])own++;
+        if(g-own>bs){bs=g-own;bu=u}
+      }
+      us[bu]=1; ord.push(bu);
+      for(const o of pr.OUT[bu])if(!us[o.v])for(let i=0;i<o.a.length;i++)if(o.a[i]>=8)for(let j=Math.max(0,i-o.a[i]+1);j<=i;j++)cv[o.v][j]=1;
+    }
+    return ord;
+  };
+  let best=null, bSc=Infinity, bVec=new Float64Array(N), tVec=new Float64Array(N);
+  const tryMove=(ord,vec,sc,p,tg)=>{
+    const c=ord.slice(), it=c.splice(p,1)[0]; c.splice(tg,0,it);
+    const lo=p<tg?p:tg, hi=p<tg?tg:p;
+    let unc=0; for(let k=0;k<lo;k++)unc+=vec[k]; for(let k=hi+1;k<N;k++)unc+=vec[k];
+    const nSc=unc+evalRange(pr,c,cfg,lo,hi,tVec);
+    return nSc<sc?{ord:c,sc:nSc,lo,hi}:null;
+  };
+  for(const seed of[V3.ord.slice(),byL,byC,gr(1),gr(0)]){
+    let sVec=new Float64Array(N), sSc=evalRange(pr,seed,cfg,0,N-1,sVec), cur=seed;
+    if(!cfg.st&&sSc>=5e7){
+      const lits=[]; for(let k=0;k<N;k++)if(sVec[k]>=5e7)lits.push(cur[k]);
+      for(const v of lits)for(const tg of[24,38,52,62,N-1]){
+        const p=cur.indexOf(v); if(p===tg)continue;
+        const m=tryMove(cur,sVec,sSc,p,tg);
+        if(m){cur=m.ord;sSc=m.sc;for(let k=m.lo;k<=m.hi;k++)sVec[k]=tVec[k]}
+      }
+    }
+    if(sSc<bSc){bSc=sSc;best=cur;bVec=sVec}
+  }
+  for(let pass=0;pass<passes;pass++){
+    let imp=0;
+    for(let p=0;p<N;p++){
+      const tgs=p<14?[0,5,12,24,42,N-1]:[0,6,Math.max(0,p-14),Math.min(N-1,p+12),N-1];
+      for(const tg of tgs){
+        if(tg===p)continue;
+        const m=tryMove(best,bVec,bSc,p,tg);
+        if(m){bSc=m.sc;best=m.ord;for(let k=m.lo;k<=m.hi;k++)bVec[k]=tVec[k];imp=1;break}
+      }
+    }
+    if(!imp)break;
+  }
+  return emitOrd(pr,best,cfg);
+}
+const CFG_O={mc:2,mb:3,ms:5,st:0}, CFG_S={mc:4,mb:6,ms:6,st:1};
+const PR=prep(CANON), MODES={opt:optOrd(PR,CFG_O,2),strict:optOrd(PR,CFG_S,1),v3:V3};
+
+/* 4. Single-Pass O(N) Direct Stats & 20 Proibidos (reusado no Exp. 4 Pós-2001) */
+function dStats(texts){
+  let tot=0,pr=0,fb=0,rp=0,rf=0, c4=0,b4=0,c6=0,b6=0,c8=0,b8=0,c10=0,b10=0;
+  let mx={L:0,t:'',k:'',bk:0,sh:0};
+  const bg=new Int32Array(100), sHit={};
+  texts.forEach((t,bi)=>{
+    const n=t.length, m4=new Uint8Array(n); tot+=n;
+    let e4=0,e6=0,e8=0,e10=0, h4=0,h6=0,h8=0,h10=0;
+    for(let i=0;i<n;i++){
+      let bs=0, bh=null;
+      for(let L=2;L<=36&&i+L<=n;L++){const h=CMAP.get(t.slice(i,i+L));if(!h)break;bs=L;bh=h}
+      if(bs>mx.L)mx={L:bs,t:t.slice(i,i+bs),k:bh.k,bk:bi+1,sh:SH[bi]||0};
+      if(bs>=4){const e=i+bs;if(e>e4)e4=e;if(bs>=6&&e>e6)e6=e;if(bs>=8&&e>e8)e8=e;if(bs>=10&&e>e10)e10=e}
+      if(i<e4){m4[i]=1;c4++;h4=1}if(i<e6){c6++;h6=1}if(i<e8){c8++;h8=1}if(i<e10){c10++;h10=1}
+    }
+    b4+=h4;b6+=h6;b8+=h8;b10+=h10;
+    for(let i=0;i<n-1;i++){
+      const g=t.slice(i,i+2), f=FORB.has(g);
+      bg[(t.charCodeAt(i)-48)*10+(t.charCodeAt(i+1)-48)]++; pr++;
+      if(f)fb++; if(!m4[i]||!m4[i+1]){rp++;if(f)rf++}
+    }
+  });
+  CK.forEach(k=>{let c=0;for(const t of texts)for(let i=0;i<=t.length-6;i++)if(C[k].includes(t.slice(i,i+6))){c++;break}sHit[k]=c});
+  const mk=(cov,bh)=>({cov,pct:tot?cov/tot*100:0,bh});
+  return{c4:mk(c4,b4),c6:mk(c6,b6),c8:mk(c8,b8),c10:mk(c10,b10),mx,pr,fb,fbP:pr?fb/pr*100:0,rp,rf,rfP:rp?rf/rp*100:0,bg,sHit};
+}
+const DS_R=dStats(CANON), BOOT_MS=(performance.now()-T0).toFixed(0);
+
+/* Lazy caches: Controle Embaralhado & Motor zz6 */
+let _CT=null, _Z=null;
+const getCtrl=()=>{
+  if(_CT)return _CT;
+  let s=469; const rnd=()=>(s=s*48271%2147483647)/2147483647, d=[...CANON.join('')];
+  for(let i=d.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[d[i],d[j]]=[d[j],d[i]]}
+  let p=0; const sh=CANON.map(t=>d.slice(p,p+=t.length).join('')), ps=prep(sh), ord=Array.from({length:71},(_,i)=>i);
+  return _CT={sh,ds:dStats(sh),opt:emitOrd(ps,ord,CFG_O),str:emitOrd(ps,ord,CFG_S)};
+};
+const PAL=[['#fde047','#111827'],['#2563eb','#fff'],['#e879f9','#111827'],['#ef4444','#fff'],['#7dd3fc','#0f172a'],['#4ade80','#052e16'],['#fb923c','#111827'],['#a78bfa','#111827'],['#2dd4bf','#042f2e'],['#f43f5e','#fff']];
+const pCol=i=>i<10?PAL[i]:[`hsl(${i*137%360},76%,66%)`,'#111827'];
+const isAna=(a,b)=>{if(a.length!==b.length)return 0;const c=new Int32Array(10);for(let i=0;i<a.length;i++){c[a.charCodeAt(i)-48]++;c[b.charCodeAt(i)-48]--}return c.every(v=>!v)};
+function decomp(a,b){
+  const la=a.length,lb=b.length,uA=new Uint8Array(la),uB=new Uint8Array(lb),bl=[];
+  const pass=(mL,xL)=>{const k0=mL<6?mL:6,m=new Map();for(let j=0;j<=lb-k0;j++){let ok=1;for(let t=0;t<k0;t++)if(uB[j+t]){ok=0;break}if(ok){const g=b.slice(j,j+k0),x=m.get(g);x?x.push(j):m.set(g,[j])}}for(;;){let bs=mL-1,bA=-1,bB=-1,bD=9;for(let i=0;i<=la-k0;i++){if(uA[i])continue;const ls=m.get(a.slice(i,i+k0));if(!ls)continue;for(const j of ls){if(uB[j]||i+bs>=la||j+bs>=lb||uA[i+bs]||uB[j+bs]||a[i+bs]!==b[j+bs])continue;if(mL>2&&i>0&&j>0&&!uA[i-1]&&!uB[j-1]&&a[i-1]===b[j-1])continue;let k=0;while(k<xL&&i+k<la&&j+k<lb&&!uA[i+k]&&!uB[j+k]&&a[i+k]===b[j+k])k++;const d=Math.abs(i/la-j/lb);if(k>bs||(k===bs&&d<bD))bs=k,bA=i,bB=j,bD=d}}if(bA<0)break;uA.fill(1,bA,bA+bs);uB.fill(1,bB,bB+bs);bl.push({sA:bA,eA:bA+bs,sB:bB,eB:bB+bs,L:bs,t:a.slice(bA,bA+bs)})}};
+  const mL=Math.min(la,lb), sL=()=>bl.reduce((s,x)=>s+x.L,0), ana=isAna(a,b);
+  pass(8,9999);if(sL()>=20||sL()/mL>=.45)pass(5,7);if(ana||(la-sL()<=14&&lb-sL()<=14))pass(3,4);if(ana||(la-sL()<=6&&lb-sL()<=6&&2*sL()/(la+lb)>=.9))pass(1,2);
+  bl.sort((x,y)=>x.sA-y.sA).forEach((x,i)=>{x.oA=i;x.c=pCol(i)});
+  const byB=[...bl].sort((x,y)=>x.sB-y.sB); let inv=0; for(let i=0;i<byB.length;i++)for(let j=i+1;j<byB.length;j++)if(byB[i].oA>byB[j].oA)inv++;
+  const mc=sL(); return{bl,byB,inv,mc,covM:2*mc/(la+lb),covMin:mc/mL,ana,clean:bl.every(x=>x.L>=8),seps:bl.filter(x=>x.L<8)};
+}
+function ecoCov(src,dst){const u=new Uint8Array(dst.length),segs=[];for(const mL of[8,5])for(let i=0;i<=dst.length-mL;){if(u[i]){i++;continue}let r=i;while(r<dst.length&&!u[r])r++;if(r-i>=mL){let bL=mL-1,bP=-1;for(let p=i;p<=r-mL;p++){let q=src.indexOf(dst.slice(p,p+mL));while(q>=0){let k=mL;while(p+k<r&&q+k<src.length&&dst[p+k]===src[q+k])k++;if(k>bL)bL=k,bP=p;q=src.indexOf(dst.slice(p,p+mL),q+1)}}if(bP>=0){u.fill(1,bP,bP+bL);segs.push({s:bP,e:bP+bL,L:bL});continue}}i=r}segs.sort((a,b)=>a.s-b.s);const mc=segs.reduce((s,x)=>s+x.L,0);return{mc,cov:mc/dst.length,segs}}
+function getZ(){
+  if(_Z)return _Z;
+  const km=new Map(),cs=new Set(),nb=Array.from({length:71},()=>new Set()),b1=new Float64Array(71);
+  const R={swpP:[],swpI:[],bSwpP:[],bSwpI:[],matP:[],matI:[],clnC:[],clnI:[],ecos:[],mosaics:[],supers:[],tags:Array.from({length:71},()=>new Set())};
+  CBOOKS.forEach((b,bi)=>{for(let p=0;p<=b.t.length-6;p++){const g=b.t.slice(p,p+6),a=km.get(g);a?(a[a.length-1]!==bi&&a.push(bi)):km.set(g,[bi])}});
+  for(const[,u]of km)if(u.length>1)for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){cs.add(u[i]<<8|u[j]);nb[u[i]].add(u[j]);nb[u[j]].add(u[i])}
+  const tg=(a,b,t)=>{R.tags[a.id-1].add(t);R.tags[b.id-1].add(t)};
+  for(const cd of cs){
+    const A=CBOOKS[cd>>8],B=CBOOKS[cd&255],menor=A.t.length<=B.t.length?A:B,maior=menor===A?B:A,r=decomp(A.t,B.t); if(!r.bl.length)continue;
+    b1[A.id-1]=Math.max(b1[A.id-1],r.mc/A.t.length); b1[B.id-1]=Math.max(b1[B.id-1],r.mc/B.t.length);
+    const p={A,B,menor,maior,...r};
+    if(A.t===B.t){R.clnC.push(p);tg(A,B,'Clone 100%')}
+    else if(!r.inv){if(maior.t.includes(menor.t)){R.matP.push(p);R.tags[menor.id-1].add('Boneca Russa');R.tags[maior.id-1].add('Boneca (Pai)')}else if(r.covMin>=.9){R.matI.push(p);tg(A,B,'Boneca Enxerto')}else if(r.covM>=.5||r.mc>=55){R.clnI.push(p);tg(A,B,'Clone Parcial')}}
+    else if(r.bl.length>1){if(r.ana){R[r.clean?'swpP':'swpI'].push(p);tg(A,B,r.clean?'Sanduíche Puro':'Sanduíche Picot.')}else if(r.covMin>=.9){const ec=maior.t.length>=1.5*menor.t.length?ecoCov(menor.t,maior.t):null;if(ec&&ec.cov>=.9){R.ecos.push({src:menor,dst:maior,...ec});R.tags[maior.id-1].add('Eco N×')}else{R[r.covMin===1&&r.clean?'bSwpP':'bSwpI'].push(p);tg(A,B,'Boneca Sanduíche')}}}
+    if(maior.t.length>=1.25*menor.t.length&&r.covMin>=.4&&!R.ecos.some(e=>e.src.id===menor.id&&e.dst.id===maior.id)){const ec=ecoCov(menor.t,maior.t);if(ec.cov>=.8&&ec.cov-r.mc/maior.t.length>=.15){R.ecos.push({src:menor,dst:maior,...ec});R.tags[maior.id-1].add('Eco N×')}}
+  }
+  CBOOKS.forEach((X,xi)=>{
+    if(b1[xi]>=.92)return; const u=new Uint8Array(X.t.length),parts=[];
+    for(let st=0;st<4;st++){let bs=null,bg=7;for(const yi of nb[xi]){const Y=CBOOKS[yi];if(Y.t===X.t||parts.some(p=>p.src.id===Y.id))continue;let gain=0,segs=[];for(let i=0;i<=X.t.length-6;){if(u[i]){i++;continue}let r=i;while(r<X.t.length&&!u[r])r++;if(r-i>=6){let bL=5,bP=-1;for(let p=i;p<=r-6;p++){let q=Y.t.indexOf(X.t.slice(p,p+6));while(q>=0){let k=6;while(p+k<r&&q+k<Y.t.length&&X.t[p+k]===Y.t[q+k])k++;if(k>bL)bL=k,bP=p;q=Y.t.indexOf(X.t.slice(p,p+6),q+1)}}if(bP>=0){segs.push({s:bP,e:bP+bL,L:bL});gain+=bL;i=bP+bL;continue}}i=r}if(gain>bg)bg=gain,bs={src:Y,segs,gain}}if(!bs)break;bs.segs.forEach(g=>u.fill(1,g.s,g.e));parts.push(bs)}
+    const cov=parts.reduce((s,p)=>s+p.gain,0)/X.t.length;
+    if(parts.length>=2&&cov>=.88&&cov-b1[xi]>=.12){const segs=[];parts.forEach((p,pi)=>p.segs.forEach(g=>segs.push({...g,c:pCol(pi)})));segs.sort((a,b)=>a.s-b.s);R.mosaics.push({dst:X,parts,segs,cov});R.tags[xi].add('Mosaico '+parts.length+'×')}
+  });
+  const uq=[],sn=new Set(); CBOOKS.forEach(b=>{if(!sn.has(b.t))sn.add(b.t),uq.push(b)});
+  const ct=uq.filter(u=>!uq.some(v=>v!==u&&v.t.length>u.t.length&&v.t.includes(u.t))).map(b=>({t:b.t,chain:[{id:b.id,shelf:b.shelf,len:b.t.length,ov:0}]}));
+  const ovL=(a,b)=>{for(let k=Math.min(a.length,b.length)-1;k>=14;k--)if(a.endsWith(b.slice(0,k)))return k;return 0};
+  for(;;){let bs=13,bi=-1,bj=-1;for(let i=0;i<ct.length;i++)for(let j=0;j<ct.length;j++)if(i!==j){const o=ovL(ct[i].t,ct[j].t);if(o>bs)bs=o,bi=i,bj=j}if(bi<0)break;const A=ct[bi],B=ct[bj];ct[bi]={t:A.t+B.t.slice(bs),chain:[...A.chain,...B.chain.map((x,k)=>k?x:{...x,ov:bs})]};ct.splice(bj,1)}
+  R.supers=ct.filter(c=>c.chain.length>1).sort((a,b)=>b.t.length-a.t.length);
+  [R.swpP,R.swpI].forEach(a=>a.sort((x,y)=>y.mc-x.mc)); R.bSwpP.sort((x,y)=>y.covM-x.covM);
+  [R.bSwpI,R.matI].forEach(a=>a.sort((x,y)=>y.covMin-x.covMin)); R.matP.sort((x,y)=>y.menor.t.length/y.maior.t.length-x.menor.t.length/x.maior.t.length);
+  R.clnI.sort((x,y)=>y.covM-x.covM); [R.ecos,R.mosaics].forEach(a=>a.sort((x,y)=>y.cov-x.cov));
+  return _Z=R;
+}
+
+/* 5. UI Global & Navegação */
+const say=m=>{E.toast.textContent=m;E.toast.classList.add('show');clearTimeout(say._);say._=setTimeout(()=>E.toast.classList.remove('show'),1700)};
+const cp=(t,m)=>{const fb=()=>{const a=Object.assign(document.createElement('textarea'),{value:t});document.body.append(a);a.select();document.execCommand('copy');a.remove();say(m)};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>say(m),fb):fb()};
+const hi=(s,a,b)=>s.slice(0,a)+'<span class="hi">'+s.slice(a,b)+'</span>'+s.slice(b);
+
+let curTab='orig', lDone=0, sDone=0;
+const goTab=t=>{curTab=t;stopP();['orig','play','lore','sci'].forEach(k=>E['tab-'+k].hidden=k!==t);document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='lore'&&!lDone){drawLore();lDone=1}if(t==='sci'&&!sDone){drawSci();sDone=1}};
+document.querySelector('.nav').onclick=e=>{if(e.target.dataset.tab)goTab(e.target.dataset.tab)};
+
+/* 6. Tab 1 — Calc Win98 + Livro #6 */
+const CSTEPS=[
+  {lb:'PASSO 0 / 4 · PRONTO',d:'1',w:'1',tl:'',k:null,nt:'Modo Científico em Graus (DEG). Digite apenas o número 1.'},
+  {lb:'PASSO 1 / 4 · tan(1°)',d:W98.T.d,w:W98.T32.d,tl:'7278',k:'T',nt:`Win98 (33d) termina em <b>…7278</b> (${CANON.filter(t=>t.includes('7278')).length}/71 livros). Win10/11 arredonda p/ <b>…728</b>.`},
+  {lb:'PASSO 2 / 4 · sin(tan)',d:W98.S.d,w:W98.S32.d,tl:'61145',k:'S',nt:`Win98 (33d) termina em <b>…61145</b> (abre o Livro #1; ${CANON.filter(t=>t.includes('61145')).length}/71 livros). Win10/11 dá <b>…6115</b>.`},
+  {lb:'PASSO 3 / 4 · dms(sin)',d:W98.D.d,w:W98.D32.d,tl:'2012',k:'D',nt:`Win98 (33d) termina em <b>…2012</b> (${CANON.filter(t=>t.includes('2012')).length}/71 livros). Win10/11 corta em <b>…201</b>.`},
+  {lb:'PASSO 4 / 4 · ln(dms)',d:W98.L.d,w:W98.L32.d,tl:'47709',k:'L',nt:`Win98 (33d) termina em <b>…47709</b> (${CANON.filter(t=>t.includes('47709')).length}/71 livros). Win10/11 arredonda p/ <b>…4771</b>.`}
+];
+let cTm=0;
+const rCalc=s=>{
+  const x=CSTEPS[s]; E.lcdStep.textContent=x.lb; E.lcdLen.textContent=x.k?C[x.k].length+' dígitos úteis':'1 dígito';
+  E.lcdVal.innerHTML=x.tl?x.d.slice(0,-x.tl.length)+`<span class="tail">${x.tl}</span>`:x.d;
+  E.winDiff.innerHTML=x.k?`<b>Impressão Digital Win98 vs Win11:</b> ${x.nt}<br><span class="mono" style="opacity:.75">Win11 (32d): ${x.w}</span>`:x.nt;
+  [...E.calcKeys.children].forEach((b,i)=>{b.classList.toggle('done',i<=s&&s>0);b.classList.toggle('next',i===s+1||(!s&&i===1))});
+  document.querySelectorAll('.scr').forEach(el=>el.classList.toggle('act',el.dataset.k===x.k));
+};
+E.calcKeys.onclick=e=>{const b=e.target.closest('[data-k]');if(b){clearInterval(cTm);rCalc(+b.dataset.k)}};
+E.calcRst.onclick=()=>{clearInterval(cTm);rCalc(0)};
+E.calcAuto.onclick=()=>{clearInterval(cTm);rCalc(0);let i=0;cTm=setInterval(()=>{if(++i<=4)rCalc(i);else clearInterval(cTm)},620)};
+E.origKpis.innerHTML=[[MODES.opt.totOps,'recortes totais (era 640)'],[MODES.opt.litOps,'literais manuais (100% cópia)'],[pc(MODES.strict.covDig/11408*100),'cobertura rigor ≥4d/≥6d'],[pc(DS_R.fbP),'proibidos (acaso = 20,0%)']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+E.scrList.innerHTML=CK.map((k,i)=>{const tl=CSTEPS[i+1].tl;return`<div class="scr" data-k="${k}"><div class="bet"><span class="ey">Tela ${k} · ${CL[k]}</span><span class="xs mut"><b>${DS_R.sHit[k]}/71</b> livros (≥6d) · ${C[k].length}d</span></div><div class="scr-d">${C[k].slice(0,-tl.length)}<span class="hi">${tl}</span></div></div>`}).join('');
+E.scrList.onclick=e=>{const el=e.target.closest('.scr');if(el)rCalc(CK.indexOf(el.dataset.k)+1)};
+
+const B6T=[['t1',0,4,'#fde047','#141513'],['t2',4,10,'#fbbf24','#141513'],['t3',10,15,'#f59e0b','#fff'],['t4',15,17,'#fb923c','#141513'],['t5',17,32,'#ea580c','#fff'],['t6',32,34,'#c2410c','#fff']];
+const B6B=[['t1','T',0,4,'#fde047','#141513'],['s1','S',6,17,'#dbeafe','#1e40af'],['t3','T',10,15,'#f59e0b','#fff'],['t6','T',32,34,'#c2410c','#fff'],['s2','S',3,6,'#bfdbfe','#1e3a8a'],['t5','T',17,32,'#ea580c','#fff'],['t5','T',20,22,'#fed7aa','#7c2d12'],['s3','S',17,21,'#93c5fd','#1e3a8a'],['t4','T',15,17,'#fb923c','#141513'],['t2','T',4,10,'#fbbf24','#141513'],['l1','L',0,9,'#dcfce7','#166534']];
+E.b6Tan.innerHTML=B6T.map(([id,a,b,bg,fg])=>`<span class="b6-tok" data-b6="${id}" style="background:${bg};color:${fg}">${C.T.slice(a,b)}<small>T[${a+1}..${b}]</small></span>`).join('');
+E.b6Book.innerHTML=B6B.map(([id,s,a,b,bg,fg],i)=>`<span class="b6-tok" data-b6="${id}" data-idx="${i}" style="background:${bg};color:${fg}">${C[s].slice(a,b)}<small>${s}[${a+1}..${b}]</small></span>`).join('');
+const hiB6=(id,ix)=>{document.querySelectorAll('.b6-tok').forEach(e=>e.classList.toggle('on',e.dataset.b6===id));const x=ix!=null?B6B[ix]:B6B.find(q=>q[0]===id);if(x)E.b6Msg.innerHTML=`Bloco <b class="mono">${C[x[1]].slice(x[2],x[3])}</b> (${x[3]-x[2]}d) — copiado de <b>${x[1]}[${x[2]+1}..${x[3]}] (${CL[x[1]]})</b> e colado no Livro #6.`};
+E.b6Tan.onclick=E.b6Book.onclick=e=>{const el=e.target.closest('.b6-tok');if(el)hiB6(el.dataset.b6,el.dataset.idx)};
+let b6T=0; E.b6Anim.onclick=()=>{clearInterval(b6T);const els=[...E.b6Book.children];els.forEach(e=>e.style.opacity='.12');let i=0;b6T=setInterval(()=>{if(i<els.length){els[i].style.opacity='1';hiB6(els[i].dataset.b6,i);i++}else{clearInterval(b6T);E.b6Msg.innerHTML='<b>✓ 63/63 dígitos montados — 100% idêntico ao Livro #6 de Hellgate!</b>'}},320)};
+E.goPlayBtn.onclick=()=>goTab('play'); rCalc(1);
+
+/* 7. Tab 2 — Player 71/71 com DOM O(1) */
+let mk='opt', M=MODES.opt, bi=0, oi=0, tm=0, pl=0, pBi=-1, pOi=-1, SEEN=new Uint8Array(71), rows=[], dSp=[], dEm, dRm, sCh=[];
+const MN={opt:'SAM + DP Exata + evalRange O(Δ): 0 literais manuais (100% Ctrl+C/V).',strict:'Anti-overfitting: só permite Calc ≥4d e Livro/Auto ≥6d. Sem atalhos de 2d/3d.',v3:'Receita clássica 5.html (640 ops, 3 literais) para comparação transparente.'};
+const setP=()=>E.playBtn.innerHTML=`<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="${pl?'M2 1.5h3v9H2zM7 1.5h3v9H7z':'M3 1.5v9l7-4.5z'}"/></svg><span>${pl?'PAUSAR':'REPRODUZIR'}</span>`;
+const stopP=()=>{clearTimeout(tm);tm=pl=0;setP()};
+function loadM(k,row){
+  stopP(); mk=k; M=MODES[k]; SEEN=new Uint8Array(71); pBi=pOi=-1;
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+  E.modeNote.textContent=MN[k]; E.mOp.textContent=nf(M.totOps);
+  E.mLit.textContent=k==='strict'?`${nf(M.litDig)}d (${M.litOps} gaps)`:`${M.litOps}`;
+  E.mCov.textContent=pc(M.covDig/M.totDig*100);
+  E.bList.innerHTML=M.BOOKS.map((b,i)=>`<button class="brow" data-b="${i}"><span class="xs mono mut" style="font-weight:800">${p2(i+1)}</span><span><b>Registro #${b.row}</b><small>Est. ${b.shelf} · ${b.ops.length} ops${b.cnt.lit?` · ${b.cnt.lit}r`:''}</small></span><span class="xs mono mut">${b.len}d</span></button>`).join('');
+  rows=[...E.bList.children]; bi=row?Math.max(0,M.BOOKS.findIndex(b=>b.row===row)):0; oi=0; rPlay();
+}
+const mkSn=i=>{SEEN[i]=1;if(rows[i])rows[i].lastElementChild.innerHTML='<b style="color:var(--ok)">✓</b>'};
+function rPlay(){
+  const b=M.BOOKS[bi], op=b.ops[oi]||null, dn=oi>=b.ops.length;
+  if(bi!==pBi){
+    if(pBi>=0&&rows[pBi])rows[pBi].classList.remove('act');
+    rows[bi].classList.add('act'); rows[bi].scrollIntoView({block:'nearest'}); pBi=bi; pOi=-1;
+    E.sTag.textContent=`CONSTRUÇÃO ${p2(bi+1)} / 71`; E.bTit.textContent=`Registro #${b.row}`;
+    E.bInf.textContent=`Estante ${b.shelf} · ${nf(b.len)} dígitos · ${b.ops.length} ops (${b.cnt.calc} Calc · ${b.cnt.book} Livro · ${b.cnt.self} Auto${b.cnt.lit?` · ${b.cnt.lit} Res`:''})`;
+    E.mBk.textContent=`${p2(bi+1)}/71`;
+    E.bDig.innerHTML='<span class="emp">Aguardando primeira colagem (Ctrl+V)…</span>'+b.ops.map((o,i)=>`<span data-i="${i}" title="Op ${i+1} (${o.src} · ${o.L}d)">${o.t}</span>`).join('')+'<span class="rem"></span>';
+    dEm=E.bDig.firstChild; dRm=E.bDig.lastChild; dSp=[...E.bDig.querySelectorAll('[data-i]')];
+    E.oStr.innerHTML=b.ops.map((o,i)=>`<button class="${o.tp==='lit'?'ch lit':'ch'}" data-b="${o.tp==='lit'?'ch lit':'ch'}" data-o="${i}">${p2(i+1)} ${o.src}·${o.L}</button>`).join('');
+    sCh=[...E.oStr.children];
+  }
+  const bL=oi?b.ops[oi-1].d1:0, lf=b.len-bL, bp=b.len?bL/b.len*100:100;
+  dEm.hidden=oi>0; dRm.textContent=lf>0?'·'.repeat(Math.min(lf,42))+(lf>42?' …':''):'';
+  const setSp=(i,cur)=>{if(i>=0&&i<dSp.length)dSp[i].className=(b.ops[i].tp==='lit'?'litc ':'')+(cur?'cur':'')};
+  if(pOi>=0&&oi===pOi+1){
+    dSp[pOi].hidden=0; setSp(pOi-1,0); setSp(pOi,1);
+    sCh[pOi].className=sCh[pOi].dataset.b+' past'; if(oi<sCh.length)sCh[oi].className=sCh[oi].dataset.b+' act';
+  }else if(pOi>=0&&oi===pOi-1){
+    dSp[oi].hidden=1; setSp(oi,0); setSp(oi-1,1);
+    if(pOi<sCh.length)sCh[pOi].className=sCh[pOi].dataset.b+' fut'; sCh[oi].className=sCh[oi].dataset.b+' act';
+  }else for(let i=0;i<dSp.length;i++){
+    dSp[i].hidden=i>=oi; setSp(i,i===oi-1);
+    sCh[i].className=sCh[i].dataset.b+(i<oi?' past':i===oi?' act':' fut');
+  }
+  pOi=oi;
+  E.bSts.textContent=dn?'100% · EXATO':'EM CONSTRUÇÃO'; E.bSts.className='bdg '+(dn?'ok':'am');
+  E.bCnt.textContent=`${nf(bL)} / ${nf(b.len)}d`; E.bPct.textContent=pc(bp); E.bBar.style.width=bp+'%';
+  E.bSay.textContent=dn?'Livro montado · igualdade 100% com o jogo':!oi?'Pronto para iniciar':`${oi} operação(ões) aplicada(s)`; E.oCnt.textContent=`${oi} / ${b.ops.length}`;
+  const sb=op?.tp==='book'?M.BY[op.sb]:null;
+  E.aTit.textContent=!op?'Livro concluído':TP[op.tp][0]+(op.tp==='calc'?op.src:'');
+  if(sb)E.sSub.innerHTML=`<button class="lnk" data-go="${sb.step-1}">Registro #${op.sb} ↗</button> · passo ${sb.step} · Ctrl+C direto`;
+  else E.sSub.textContent=!op?'Resultado integral verificado':op.tp==='calc'?CL[op.src]+' · Win98 (33 sig)':op.tp==='self'?'Trecho já colado neste mesmo livro':mk==='strict'?'Fora do limiar neste modo (veja Ótima)':'Sem cobertura ≥2d';
+  E.sDig.innerHTML=!op?b.text:op.tp==='lit'?`<span class="hi">${op.t}</span>`:hi(op.tp==='calc'?C[op.src]:sb?sb.text:b.text.slice(0,op.d0),op.s0,op.e0);
+  E.sRng.textContent=!op?'Livro completo':op.tp==='lit'?`${op.L}d ${mk==='strict'?'residual':'literal'}`:`Posições ${op.s0+1}–${op.e0} ${op.tp==='calc'?'da tela '+op.src:sb?'do Registro #'+op.sb:'do prefixo'}`;
+  E.oNum.textContent=op?`OP ${p2(op.n)} / ${p2(b.ops.length)}`:'✓ 100%';
+  E.prfBox.className='prf'+(op?.tp==='lit'?' warn':'');
+  E.pTit.textContent=!op?'71/71 · IGUALDADE LITERAL':op.tp==='lit'?(mk==='strict'?'RESIDUAL (FORA DO LIMIAR RIGOR)':'LITERAL INSERIDO'):'CTRL+C IDÊNTICO · ENCAIXE EXATO';
+  E.pTxt.innerHTML=(!op?'Todas as operações reaplicadas com 0 divergências.':op.tp==='lit'?(mk==='strict'?`Trecho de <b>${op.L}d</b> curto demais p/ limiar ≥4d/≥6d (no Modo Ótimo é coberto 100% sem literais).`:`Trecho isolado de <b>${op.L}d</b>.`):`Bloco de <b>${op.L}d</b> entra exato em <b>${op.d0+1}–${op.d1}</b>.`)+(op?.fb?`<br><b>✂️ Costura gera bigrama proibido:</b> <span class="mono">${op.fb}</span>`:'');
+  E.fLen.textContent=nf(op?op.L:b.len)+'d'; E.fDst.textContent=op?`${op.d0+1}–${op.d1}`:`1–${b.len}`;
+  E.fSrc.textContent=op&&op.tp!=='lit'?`${op.s0+1}–${op.e0}`:op?'—':'total'; E.fTyp.textContent=op?TP[op.tp][1]:'Final';
+  const gD=M.pref[bi]+oi, gP=gD/M.totOps*100, sOp=Math.min(M.pref[bi]+(dn?b.ops.length:oi+1),M.totOps);
+  E.gBar.style.width=gP+'%'; E.gPct.textContent=pc(gP);
+  E.gLbl.textContent=`LIVRO ${p2(bi+1)} DE 71 · OPERAÇÃO ${String(Math.max(1,sOp)).padStart(3,0)} DE ${M.totOps}`;
+  E.pBk.disabled=!bi; E.nBk.disabled=bi===70; E.pSt.disabled=!bi&&!oi; E.nSt.disabled=bi===70&&dn;
+}
+const goBk=n=>{if(n>=0&&n<71){bi=n;oi=0;rPlay()}};
+const jmpR=r=>{goTab('play');const i=M.BOOKS.findIndex(b=>b.row===r);if(i>=0)goBk(i)};
+const nxt=()=>{const b=M.BOOKS[bi];if(oi<b.ops.length){if(++oi===b.ops.length)mkSn(bi);rPlay();return 1}if(bi<70){goBk(bi+1);return 1}return 0};
+const prv=()=>{if(oi>0){oi--;rPlay();return 1}if(bi>0){bi--;oi=M.BOOKS[bi].ops.length;rPlay();return 1}return 0};
+const tck=()=>{if(pl)nxt()?tm=setTimeout(tck,+E.spd.value):(stopP(),say('Demonstração concluída: 71/71 livros exatos.'))};
+const togP=()=>{if(pl)return stopP();if(bi===70&&oi>=M.BOOKS[70].ops.length)goBk(0);pl=1;setP();tm=setTimeout(tck,200)};
+E.modeSeg.onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==mk)loadM(b.dataset.m,M.BOOKS[bi].row)};
+E.bList.onclick=e=>{const b=e.target.closest('[data-b]');if(b){stopP();goBk(+b.dataset.b)}};
+E.oStr.onclick=e=>{const b=e.target.closest('[data-o]');if(b){stopP();oi=+b.dataset.o;rPlay()}};
+E.bDig.onclick=e=>{const s=e.target.closest('[data-i]');if(s){stopP();oi=+s.dataset.i;rPlay()}};
+E.sSub.onclick=e=>{const g=e.target.closest('[data-go]');if(g){stopP();goBk(+g.dataset.go);say(`Saltou para Registro #${M.BOOKS[bi].row}`)}};
+E.playBtn.onclick=togP; E.pSt.onclick=()=>{stopP();prv()}; E.nSt.onclick=()=>{stopP();nxt()};
+E.pBk.onclick=()=>{stopP();goBk(bi-1)}; E.nBk.onclick=()=>{stopP();goBk(bi+1)};
+E.cpBk.onclick=()=>cp(M.BOOKS[bi].text,`Registro #${M.BOOKS[bi].row} copiado (${M.BOOKS[bi].len}d)`);
+E.rst.onclick=()=>{loadM(mk);say('Reiniciado no primeiro livro.')};
+const dMap=(q='')=>{const f=q.trim().toLowerCase();E.ovMode.textContent=mk==='opt'?`Ótima ${M.litOps}-lit`:mk==='strict'?'Rigor ≥4d/≥6d':'Clássica v3';E.ovG.innerHTML=M.BOOKS.map((b,i)=>{if(f&&!`${b.step} reg ${b.row} #${b.row} est ${b.shelf} ${b.cnt.lit?'lit':''}`.includes(f))return'';const s=SEEN[i],p=s?100:i===bi?oi/b.ops.length*100:0;return`<button class="ovi col" data-j="${i}"><div class="bet" style="width:100%"><b>${p2(i+1)} · #${b.row}</b><span class="xs mono mut">${s?'✓':b.len+'d'}</span></div><small class="xs mut">Est. ${b.shelf} · ${b.ops.length} ops</small><small class="xs mono mut">${b.cnt.calc}C · ${b.cnt.book}B · ${b.cnt.self}S${b.cnt.lit?` · ${b.cnt.lit}R`:''}</small><div class="bar" style="width:100%;height:3px;margin-top:3px"><i style="width:${p}%"></i></div></button>`}).join('')};
+E.oAll.onclick=()=>{stopP();E.ovQ.value='';dMap();E.ov.showModal()};
+E.ovQ.oninput=e=>dMap(e.target.value); E.ovG.onclick=e=>{const b=e.target.closest('[data-j]');if(b){E.ov.close();goBk(+b.dataset.j)}};
+
+/* 8. Tab 3 — Lorezinho × zz6 */
+const ZS={tab:'swp',q:'',cmp:0,a:62,b:63};
+const mQ=(b,q)=>!q||`#${b.id}`===q||`${b.id}`===q||`est.${b.shelf}`.includes(q)||`estante ${b.shelf}`.includes(q)||b.t.includes(q);
+const hSg=(b,bl,A,pid)=>{let h='',c=0;for(const x of bl){const s=A?x.sA:x.sB,e=A?x.eA:x.eB;if(s>c)h+=`<span class="gap">${b.t.slice(c,s)}</span>`;h+=`<span class="blk${x.L<8?' sep':''}" data-p="${pid}" data-o="${x.oA}" style="background:${x.c[0]};color:${x.c[1]}" title="Bloco #${x.oA+1} (${x.L}d)">${b.t.slice(s,e)}</span>`;c=e}return h+(c<b.t.length?`<span class="gap">${b.t.slice(c)}</span>`:'')};
+const zCard=(p,i,bg)=>{const pid=`${p.A.id}-${p.B.id}-${i}`;return`<div class="zcard"><div class="bet" style="margin-bottom:8px"><div class="row">${bg}<span class="xs mono mut">${p.bl.length} blocos · ${p.inv} inversões · ${(p.covMin*100).toFixed(1)}% do menor</span></div><div class="row"><button class="btn sm" data-pl="${p.A.id}">▶ #${p.A.id}</button><button class="btn sm" data-pl="${p.B.id}">▶ #${p.B.id}</button><button class="btn sm" data-cp="${p.A.id},${p.B.id}">🔬 A×B</button></div></div><div class="ey">LIVRO #${p.A.id} (Est. ${p.A.shelf} · ${p.A.t.length}d)</div><div class="zdig">${hSg(p.A,p.bl,1,pid)}</div><div class="ey">LIVRO #${p.B.id} (Est. ${p.B.shelf} · ${p.B.t.length}d)</div><div class="zdig">${hSg(p.B,p.byB,0,pid)}</div><div class="znote">Permutação de blocos: <b>[${p.bl.map(x=>x.oA+1).join(' → ')}] ⟹ [${p.byB.map(x=>x.oA+1).join(' → ')}]</b>${p.seps.length?` · Cortes &lt;8d: ${p.seps.map(x=>x.t).join(', ')}`:''}</div></div>`};
+function drawCmp(){
+  const bx=E.zCmpBox; if(!ZS.cmp){bx.hidden=1;bx.innerHTML='';return} bx.hidden=0;
+  const A=CBOOKS[ZS.a-1],B=CBOOKS[ZS.b-1],menor=A.t.length<=B.t.length?A:B,maior=menor===A?B:A,r=decomp(A.t,B.t);
+  const opt=id=>CBOOKS.map(b=>`<option value="${b.id}" ${b.id===id?'selected':''}>#${b.id} (E.${b.shelf}, ${b.t.length}d)</option>`).join('');
+  const prs=[['#62×#63 (Sanduíche 272d)',62,63],['#23×#24 (140d)',23,24],['#31×#40 (137d)',31,40],['#64×#68 (151d)',64,68],['#42≡#65 (Clone)',42,65],['#36→#37 (Eco 2×)',36,37],['#31×#57 (Fatia 40d)',31,57],['#30×#70 (Metade)',30,70]];
+  const cls=A.t===B.t?'Clone 100%':!r.inv?(maior.t.includes(menor.t)?'Boneca Russa Contígua':'Em ordem (0 inv)'):r.ana?'Sanduíche 100% (Anagrama)':'Blocos Reordenados';
+  bx.innerHTML=`<div class="bet"><b>🔬 Comparador Livre 1×1 — ${cls}</b><button class="btn sm" data-c0="1">✕ Fechar</button></div><div class="row" style="margin:10px 0"><select data-sl="a">${opt(A.id)}</select><button class="btn sm" data-cp="${ZS.b},${ZS.a}">⇄</button><select data-sl="b">${opt(B.id)}</select></div><div class="row" style="margin-bottom:10px">${prs.map(([l,a,b])=>`<button class="btn sm ${ZS.a===a&&ZS.b===b?'on':''}" data-cp="${a},${b}">${l}</button>`).join('')}</div>${zCard({A,B,menor,maior,...r},999,`<span class="bdg bl">${cls}</span>`)}`;
+}
+function drawLore(){
+  const Z=getZ(), q=ZS.q.trim().toLowerCase(), fl=a=>!q?a:a.filter(p=>mQ(p.A,q)||mQ(p.B,q));
+  const TBS=[
+    ['swp','🥪 Sanduíches 100%',[['Perfeitos (100% mesmos dígitos, blocos ≥8d)',Z.swpP,p=>`<span class="bdg ok">SANDUÍCHE 100% · ${p.A.t.length}d</span>`],['Com separação (<8d)',Z.swpI,p=>`<span class="bdg am">SANDUÍCHE 100% · ${p.A.t.length}d</span>`]]],
+    ['cln','🔁 Clones',[['Clones 100% Idênticos',Z.clnC,p=>`<span class="bdg er">CLONE 100% · ${p.A.t.length}d</span>`],['Clones Parciais (0 inversões)',Z.clnI.slice(0,24),p=>`<span class="bdg bl">${(p.covM*100).toFixed(1)}% igual</span>`]]],
+    ['mat','🪆 Bonecas Russas',[['Contíguas (100% intacto dentro do maior)',Z.matP,p=>`<span class="bdg ok">#${p.menor.id} ⊂ #${p.maior.id}</span>`],['Bonecas Sanduíche (100%/≥90% embaralhado)',[...Z.bSwpP,...Z.bSwpI],p=>`<span class="bdg am">${(p.covMin*100).toFixed(1)}% embaralhado</span>`],['Com Enxerto (0 inversões)',Z.matI,p=>`<span class="bdg bl">${(p.covMin*100).toFixed(1)}% em ordem</span>`]]],
+    ['eco','♻️ Eco, Mosaicos & Cadeias',[]], ['all','📚 Índice 71',[]]
+  ];
+  E.loreKpis.innerHTML=[[Z.swpP.length+Z.swpI.length,'Sanduíches 100%'],[Z.clnC.length,'Clones 100%'],[Z.matP.length+Z.matI.length,'Bonecas Russas'],[Z.ecos.length+Z.mosaics.length+Z.supers.length,'Ecos/Mosaicos/Cadeias']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  E.zTabs.innerHTML=TBS.map(([k,lb,ss])=>{const n=k==='eco'?Z.supers.length+Z.ecos.length+Z.mosaics.length:k==='all'?CBOOKS.filter(b=>mQ(b,q)).length:ss.reduce((s,x)=>s+fl(x[1]).length,0);return`<button class="btn sm ${ZS.tab===k?'on':''}" data-zt="${k}">${lb} <span class="mono" style="opacity:.7">${n}</span></button>`}).join('');
+  drawCmp();
+  if(ZS.tab==='eco'){
+    E.zView.innerHTML=`<div class="ey" style="margin:8px 0">⛓️ Super-Strings Contíguas (≥14d de sobreposição)</div>${Z.supers.map((s,i)=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg ok">CADEIA S${i+1} · ${s.t.length}d</span>${s.chain.map((x,k)=>`${k?`<span class="xs mono mut">→(${x.ov}d)</span>`:''}<button class="btn sm" data-pl="${x.id}">#${x.id} E.${x.shelf}</button>`).join('')}</div></div><div class="zdig">${(()=>{let h='',p=0;s.chain.forEach((x,k)=>{const a=x.len-x.ov,c=pCol(k);h+=`<span class="blk" style="background:${c[0]};color:${c[1]}">${s.t.slice(p,p+a)}</span>`;p+=a});return h})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">♻️ Eco N× (1 livro colado várias vezes noutro)</div>${Z.ecos.map(e=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg am">ECO ${(e.cov*100).toFixed(1)}%</span><b>#${e.src.id} → #${e.dst.id}</b><span class="xs mut">(${e.segs.length} colagens)</span></div><button class="btn sm" data-cp="${e.src.id},${e.dst.id}">🔬 A×B</button></div><div class="zdig">${(()=>{let h='',c=0;e.segs.forEach((s,i)=>{if(s.s>c)h+=`<span class="gap">${e.dst.t.slice(c,s.s)}</span>`;const k=pCol(i);h+=`<span class="blk" style="background:${k[0]};color:${k[1]}">${e.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<e.dst.t.length?`<span class="gap">${e.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">🧬 Mosaicos Multi-Livro (fusão de 2–4 livros)</div>${Z.mosaics.map(m=>`<div class="zcard"><div class="row" style="margin-bottom:6px"><span class="bdg ok">MOSAICO ${(m.cov*100).toFixed(1)}%</span><b>#${m.dst.id}</b> ← ${m.parts.map((p,i)=>`<span class="blk" style="background:${pCol(i)[0]};color:${pCol(i)[1]};padding:1px 6px">#${p.src.id} (${p.gain}d)</span>`).join(' + ')}</div><div class="zdig">${(()=>{let h='',c=0;m.segs.forEach(s=>{if(s.s>c)h+=`<span class="gap">${m.dst.t.slice(c,s.s)}</span>`;h+=`<span class="blk" style="background:${s.c[0]};color:${s.c[1]}">${m.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<m.dst.t.length?`<span class="gap">${m.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}`;
+    return;
+  }
+  if(ZS.tab==='all'){E.zView.innerHTML=`<div class="card"><table><tr><th>Livro</th><th>Est</th><th>Tam</th><th>Padrões zz6</th><th>Ação</th></tr>${CBOOKS.filter(b=>mQ(b,q)).map(b=>`<tr><td class="mono"><b>#${b.id}</b></td><td>E.${b.shelf}</td><td class="mono">${b.t.length}d</td><td>${[...Z.tags[b.id-1]].map(t=>`<span class="bdg ${t.includes('100%')||t.includes('Puro')||t.includes('Mosaico')?'ok':t.includes('Sanduíche')||t.includes('Eco')?'am':'bl'}">${t}</span>`).join(' ')||'<span class="bdg">Base</span>'}</td><td><button class="btn sm" data-pl="${b.id}">▶ Player</button></td></tr>`).join('')}</table></div>`;return}
+  E.zView.innerHTML=TBS.find(x=>x[0]===ZS.tab)[2].map(([h,ls,fn])=>{const a=fl(ls);return`<div class="ey" style="margin:12px 0 8px">${h} (${a.length})</div>${a.map((p,i)=>zCard(p,i,fn(p))).join('')||'<div class="zcard mut sm">Nenhum par para este filtro.</div>'}`}).join('');
+}
+const onLore=e=>{
+  const t=e.target.closest('[data-zt],[data-pl],[data-cp],[data-c0]'); if(!t)return;
+  if(t.dataset.zt){ZS.tab=t.dataset.zt;drawLore()}
+  else if(t.dataset.pl)jmpR(+t.dataset.pl);
+  else if(t.dataset.cp){const[a,b]=t.dataset.cp.split(',').map(Number);ZS.a=a;ZS.b=b;ZS.cmp=1;drawLore();scrollTo({top:0,behavior:'smooth'})}
+  else if(t.dataset.c0){ZS.cmp=0;drawLore()}
+};
+E.zTabs.onclick=E.zCmpBox.onclick=E.zView.onclick=onLore;
+E.zCmpBox.onchange=e=>{const s=e.target.dataset.sl;if(s){ZS[s]=+e.target.value;drawCmp()}};
+E.zCmpBtn.onclick=()=>{ZS.cmp=!ZS.cmp;drawLore()};
+let zT; E.zQ.oninput=e=>{ZS.q=e.target.value;clearTimeout(zT);zT=setTimeout(drawLore,70)};
+
+/* 9. Tab 4 — Prova Científica, Detector Pós-2001 & .md */
+const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const buildMD=()=>{
+  const CT=getCtrl(), DS=CT.ds, Z=getZ();
+  return[`# 469 · Relatório Forense Completo (v6 · ${BOOT_MS} ms)`,
+    `- **Créditos:** @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)`,
+    `- **SHA-256 canônico (71 linhas est:dígitos):** \`${SHA}\``,
+    `- **Origem (Win98 Calc · DEG · 33 sig figs):** \`1 → tan → sin → dms → ln\``,
+    `  - \`T\`: \`${W98.T.d}\` (${C.T.length}d)`,`  - \`S\`: \`${W98.S.d}\` (${C.S.length}d)`,`  - \`D\`: \`${W98.D.d}\` (${C.D.length}d)`,`  - \`L\`: \`${W98.L.d}\` (${C.L.length}d)`,
+    `\n## 1. Mesmo Motor: 71 Livros Reais vs Controle Embaralhado`,
+    `| Configuração | Total Ops | Literais / Residuais | Cobertura Cópia | Veredito |`,`| --- | --- | --- | --- | --- |`,
+    `| **v6 Ótima (Reais 71/71)** | **${MODES.opt.totOps}** | **${MODES.opt.litOps} (${MODES.opt.litDig}d)** | **${pc(MODES.opt.covDig/11408*100)}** | 100% Ctrl+C/V |`,
+    `| v3 Clássica (Reais 71/71) | ${V3.totOps} | ${V3.litOps} (${V3.litDig}d) | ${pc(V3.covDig/11408*100)} | Baseline anterior |`,
+    `| **v6 Ótima (Controle Embaralhado)** | **${nf(CT.opt.totOps)}** | **${nf(CT.opt.litOps)} (${nf(CT.opt.litDig)}d)** | ${pc(CT.opt.covDig/11408*100)} | **${(CT.opt.totOps/MODES.opt.totOps).toFixed(1)}× mais ops** |`,
+    `| **Rigor ≥4d/≥6d (Reais)** | **${MODES.strict.totOps}** | ${MODES.strict.litDig}d | **${pc(MODES.strict.covDig/11408*100)}** | Zero truques de 2d |`,
+    `| **Rigor ≥4d/≥6d (Controle)** | ${nf(CT.str.totOps)} | ${nf(CT.str.litDig)}d | ${pc(CT.str.covDig/11408*100)} | Acaso puro |`,
+    `\n## 2. Cobertura Direta da Calculadora (0 cópias entre livros)`,
+    `| Limiar | 71 Reais | Controle Embaralhado | Razão |`,`| --- | --- | --- | --- |`,
+    `| ≥ 4 dígitos | ${pc(DS_R.c4.pct)} (${DS_R.c4.bh}/71) | ${pc(DS.c4.pct)} | ${(DS_R.c4.pct/Math.max(.01,DS.c4.pct)).toFixed(1)}× |`,
+    `| ≥ 6 dígitos | ${pc(DS_R.c6.pct)} (${DS_R.c6.bh}/71) | ${pc(DS.c6.pct)} | ${(DS_R.c6.pct/Math.max(.01,DS.c6.pct)).toFixed(0)}× |`,
+    `| ≥ 8 dígitos | ${pc(DS_R.c8.pct)} (${DS_R.c8.bh}/71) | ${pc(DS.c8.pct)} | ∞ |`,
+    `- **Maior trecho contínuo:** \`${DS_R.mx.t}\` (${DS_R.mx.L} dígitos exatos de \`${CL[DS_R.mx.k]}\` no Livro #${DS_R.mx.bk}).`,
+    `\n## 3. Os 20 Bigramas Proibidos (${[...FORB].join(', ')})`,
+    `- **Esperado ao acaso:** 20,0%`,`- **Controle embaralhado:** ${pc(DS.fbP)} (${nf(DS.fb)}/${nf(DS.pr)})`,
+    `- **71 Livros de Hellgate (global):** **${pc(DS_R.fbP)}** (${nf(DS_R.fb)}/${nf(DS_R.pr)})`,`- **71 Livros (fora de matches ≥4d):** **${pc(DS_R.rfP)}** (${nf(DS_R.rf)}/${nf(DS_R.rp)})`,
+    `\n## 4. Assinatura Lorezinho (zz6)`,
+    `- Sanduíches 100%: **${Z.swpP.length+Z.swpI.length}** · Clones 100%: **${Z.clnC.length}** (#42≡#65) · Bonecas Russas: **${Z.matP.length+Z.matI.length}** · Ecos N×: **${Z.ecos.length}** · Mosaicos: **${Z.mosaics.length}** · Super-Strings: **${Z.supers.length}**`].join('\n');
+};
+function drawSci(){
+  const CT=getCtrl(), DS=CT.ds;
+  E.sciCompTbl.innerHTML=tbl(['Motor / Corpus','Ops','Literais','Cópia Pura'],[
+    ['<b>⚡ v6 Ótima (Reais)</b>',`<b>${nf(MODES.opt.totOps)}</b>`,`<b style="color:var(--ok)">${MODES.opt.litOps}</b>`,`<b>${pc(MODES.opt.covDig/11408*100)}</b>`],
+    ['📦 v3 Clássica (Reais)',nf(V3.totOps),`${V3.litOps}`,pc(V3.covDig/11408*100)],
+    ['🎲 v6 Ótima (Embaralhado)',`<b style="color:var(--er)">${nf(CT.opt.totOps)}</b>`,`<b style="color:var(--er)">${nf(CT.opt.litOps)}</b>`,pc(CT.opt.covDig/11408*100)],
+    ['<b>🔬 Rigor ≥4d/≥6d (Reais)</b>',`<b>${nf(MODES.strict.totOps)}</b>`,`${nf(MODES.strict.litDig)}d`,`<b style="color:var(--ok)">${pc(MODES.strict.covDig/11408*100)}</b>`],
+    ['🎲 Rigor ≥4d/≥6d (Embaralhado)',nf(CT.str.totOps),`${nf(CT.str.litDig)}d`,`<b style="color:var(--er)">${pc(CT.str.covDig/11408*100)}</b>`]
+  ]);
+  E.sciDirectTbl.innerHTML=tbl(['Limiar direto (T,S,D,L)','71 Reais','Controle','Fator'],[
+    ['≥ 4 dígitos',`<b>${pc(DS_R.c4.pct)}</b> (${DS_R.c4.bh}/71)`,pc(DS.c4.pct),`<b>${(DS_R.c4.pct/Math.max(.01,DS.c4.pct)).toFixed(1)}×</b>`],
+    ['≥ 6 dígitos',`<b>${pc(DS_R.c6.pct)}</b> (${DS_R.c6.bh}/71)`,pc(DS.c6.pct),`<b>${(DS_R.c6.pct/Math.max(.01,DS.c6.pct)).toFixed(0)}×</b>`],
+    ['≥ 8 dígitos',`<b>${pc(DS_R.c8.pct)}</b> (${DS_R.c8.bh}/71)`,pc(DS.c8.pct),DS.c8.cov?'<b>>100×</b>':'<b>∞</b>'],
+    ['≥ 10 dígitos',`<b>${pc(DS_R.c10.pct)}</b> (${DS_R.c10.bh}/71)`,pc(DS.c10.pct),DS.c10.cov?'<b>>500×</b>':'<b>∞</b>']
+  ]);
+  E.maxRunTxt.textContent=`${DS_R.mx.L} dígitos seguidos idênticos`;
+  E.maxRunSub.innerHTML=`<span class="mono"><b>${DS_R.mx.t}</b></span> — copiado verbatim de <b>${CL[DS_R.mx.k]}</b> no <b>Registro #${DS_R.mx.bk}</b> (Est. ${DS_R.mx.sh}). Maior coincidência no controle embaralhado: apenas <b>${DS.mx.L}d</b>.`;
+  E.forbMeter.innerHTML=[['Acaso teórico (20/100)',20,'#94978f'],['Controle embaralhado',DS.fbP,'#b43412'],['Pós-2001 (digitado à mão)',21.7,'#c2410c'],['71 Livros (fora de ≥4d)',DS_R.rfP,'#d97706'],['71 Livros Hellgate (total)',DS_R.fbP,'#1b6b42']].map(([l,v,c])=>`<div class="mrow"><span>${l}</span><div class="mbar"><i style="width:${Math.min(100,v*3.6)}%;background:${c}"></i></div><b class="mono">${pc(v)}</b></div>`).join('');
+  E.forbMat.innerHTML=Array.from({length:100},(_,i)=>{const g=p2(i),f=FORB.has(g);return`<div class="mc ${f?'forb':''}" title="Bigrama ${g}: ${DS_R.bg[i]}× nos 71 livros (${f?'PROIBIDO em T,S,D,L':'presente na calc'})">${g}</div>`}).join('');
+  E.forbList.textContent=[...FORB].join(', '); E.sciSha.textContent=SHA; E.sciBoot.textContent=`Boot inicial: ${BOOT_MS} ms · 0 erros de reconstrução.`;
+}
+const scanExt=()=>{
+  const s=E.extIn.value.replace(/\D/g,''); if(s.length<6)return E.extOut.textContent='Cole ao menos 6 dígitos.';
+  const r=dStats([s]), isW=r.c4.pct>=25&&r.fbP<=12;
+  E.extOut.innerHTML=`<span class="bdg ${isW?'ok':'er'}">${isW?'✓ ASSINATURA WIN98 (2001)':'✗ DIGITADO À MÃO / ACASO'}</span> · <b>${s.length}d</b> · Match ≥4d: <b>${pc(r.c4.pct)}</b> · Maior trecho: <b class="mono">${r.mx.L}d</b>${r.mx.L>=4?` (${r.mx.t}←${r.mx.k})`:''} · Bigramas proibidos: <b>${pc(r.fbP)}</b> (acaso = 20,0%).`;
+};
+E.exGo.onclick=scanExt; E.exB6.onclick=()=>{E.extIn.value=CANON[5];scanExt()};
+E.exRnd.onclick=()=>{E.extIn.value=getCtrl().sh[5];scanExt()};
+E.cpMd.onclick=()=>cp(buildMD(),'Relatório .md copiado!');
+E.dlMd.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildMD()],{type:'text/markdown;charset=utf-8'}));a.download='469-relatorio-forense-v6.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);say('⬇ 469-relatorio-forense-v6.md salvo!')};
+
+/* 10. Auditoria SHA/RAW, Atalhos & Boot */
+const oAud=()=>{stopP();E.audSha.textContent=SHA;E.audOv.showModal()};
+E.audBtn.onclick=E.audBtn2.onclick=oAud;
+E.cpSha.onclick=E.cpSha2.onclick=E.footSha.onclick=()=>cp(SHA,'SHA-256 canônico copiado!');
+for(const d of[E.ov,E.audOv])d.onclick=e=>{if(e.target===d||e.target.closest('.x'))d.close()};
+E.audGo.onclick=()=>{
+  const v=E.audIn.value.replace(/\r\n?/g,'\n').trim(); if(!v)return;
+  if(/^[0-9a-f]{64}$/i.test(v)){const ok=v.toLowerCase()===SHA;E.audOut.innerHTML=ok?'<b style="color:var(--ok)">✓ SHA-256 EXATO (71/71)</b> · prova criptográfica confirmada.':'<b style="color:var(--er)">✗ SHA-256 DIVERGENTE</b>.';if(ok){E.statusTxt.textContent='71/71 · SHA-256 OK';say('SHA-256 confirmado!')}}
+  else{const ls=v.split('\n').map(l=>l.trim()).filter(Boolean),bad=[];if(ls.length!==71)bad.push(`Linhas: ${ls.length}≠71`);else ls.forEach((l,i)=>{if(l!==SH[i]+':'+CANON[i])bad.push('#'+(i+1))});const ok=!bad.length;E.audOut.innerHTML=ok?`<b style="color:var(--ok)">✓ 71/71 EXATO · 0 divergências</b> · SHA: <code class="mono">${SHA.slice(0,16)}…</code>`:`<b style="color:var(--er)">✗ DIVERGÊNCIA:</b> ${bad.slice(0,8).join(', ')}`;if(ok){E.statusTxt.textContent='71/71 · RAW AUDITADO';say('Auditoria RAW 71/71: 0 divergências!')}}
+};
+document.addEventListener('click',e=>{const s=e.target.closest('.blk[data-p]');if(!s)return;document.querySelectorAll('.blk.hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`.blk[data-p="${s.dataset.p}"][data-o="${s.dataset.o}"]`).forEach(x=>x.classList.add('hl'));cp(s.textContent,`Bloco #${+s.dataset.o+1} copiado (${s.textContent.length}d)`)});
+document.onkeydown=e=>{if(curTab!=='play'||E.ov.open||E.audOv.open||e.target.matches?.('select,input,textarea'))return;const k=e.key;if(k===' '){e.preventDefault();togP()}else if(k==='ArrowRight'){stopP();e.shiftKey?goBk(bi+1):nxt()}else if(k==='ArrowLeft'){stopP();e.shiftKey?goBk(bi-1):prv()}else if(k==='Home'){stopP();goBk(0)}else if(k==='End'){stopP();oi=M.BOOKS[bi].ops.length;mkSn(bi);rPlay()}};
+
+E.optBtn.textContent=`⚡ Ótima (${MODES.opt.litOps} literais)`;
+const err=[...V3.errs,...MODES.opt.errs,...MODES.strict.errs];
+if(!err.length){E.statusTxt.textContent=`71/71 · ${MODES.opt.totOps} OPS · ${MODES.opt.litOps} LIT`;E.footInfo.innerHTML=`<b>Integridade 71/71 verificada ao vivo (${BOOT_MS} ms)</b> · ${nf(MODES.opt.totOps)} ops · ${MODES.opt.litOps} literais · SHA-256:`}
+else{E.statusPill.classList.remove('ok');E.statusTxt.textContent='ERRO';E.footInfo.textContent='Falha: '+err.slice(0,3).join(' · ')}
+E.footSha.textContent=SHA.slice(0,16)+'…'; setP(); loadM('opt');
+})();
+</script>
+</body>
+</html>
